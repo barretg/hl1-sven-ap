@@ -203,8 +203,6 @@ int g_iSusDeaths = 0;
 // Sections each player spent on each class, keyed "<userid>|<class>". The
 // majority of these is what a player's clear is credited to.
 dictionary g_SusClassSections;
-// The one player holding the map-gated class, keyed by userid. Empty when free.
-string g_szSusJuggerHolder = "";
 
 // Our counter entities, which the map's own multi_managers drive.
 const string SUS_COUNTER_SECTION = "ap_sus_section";
@@ -408,7 +406,6 @@ void SuspensionResetRound()
 	g_iSusCleared = 0;
 	g_iSusDeaths = 0;
 	g_SusClassSections.deleteAll();
-	g_szSusJuggerHolder = "";
 	// A map load starts the engine's clock again, so a deadline left over from
 	// the last one would sit in the future forever and the locks would never be
 	// reasserted. Zero means "at the next think".
@@ -616,13 +613,10 @@ void SuspensionSyncLocks()
 	{
 		APClass@ pClass = g_SusClasses[i];
 		bool bOpen = g_Suspension.HoldsClass( pClass.key );
-		// The map-gated class has a seal of its own on top of the portal, and
-		// only one player may hold it at a time.
+		// The map-gated class has a seal of its own on top of the portal. Once
+		// earned it is open to everyone, as many times as they like.
 		if( pClass.mapGated )
-		{
-			bOpen = bOpen && g_szSusJuggerHolder.Length() == 0;
 			SuspensionSealJuggernaut( !bOpen );
-		}
 		SuspensionSetPortalOpen( pClass, bOpen );
 	}
 }
@@ -788,22 +782,25 @@ bool SuspensionJuggernautAllowed()
 * and a lethal `trigger_hurt` behind it: so they are found by name *and*
 * classname. Sealing is the one thing here that touches the map's own entities,
 * and it is reversible: nothing is created or removed.
+*
+* The parts are reasserted on every sweep, because the map shuts the seal itself
+* after its own one-per-round grant on the top tier. Only the reveal is held to
+* a transition.
 */
-// What the seal was last set to: -1 nothing yet, 0 open, 1 sealed. The locks are
-// reasserted every second and this is not idempotent: the reveal is a
-// multi_manager fire, and firing it four times a minute made the placeholder
+// What the seal was last set to: -1 nothing yet, 0 open, 1 sealed. The reveal is
+// a multi_manager fire, and firing it four times a minute made the placeholder
 // flash on and off over the Juggernaut's icon for as long as anyone watched.
 int g_iSusSealApplied = -1;
 
 void SuspensionSealJuggernaut( bool bSealed )
 {
+	SuspensionSetSealPart( "wall", bSealed );
+	SuspensionSetSealPart( "hurt", bSealed );
+
 	int iWanted = bSealed ? 1 : 0;
 	if( g_iSusSealApplied == iWanted )
 		return;
 	g_iSusSealApplied = iWanted;
-
-	SuspensionSetSealPart( "wall", bSealed );
-	SuspensionSetSealPart( "hurt", bSealed );
 
 	if( !bSealed )
 	{
@@ -872,14 +869,6 @@ void SuspensionGrantJuggernaut( CBasePlayer@ pPlayer )
 	if( pClass is null || pPlayer is null || !pPlayer.IsAlive() )
 		return;
 
-	// One at a time, exactly as the map's own seal enforces.
-	string szHolder = SuspensionPlayerKey( pPlayer );
-	if( g_szSusJuggerHolder.Length() > 0 && g_szSusJuggerHolder != szHolder )
-	{
-		g_PlayerFuncs.SayText( pPlayer, "[AP] Someone already has the Juggernaut.\n" );
-		return;
-	}
-
 	// The targetname first and above all: the restock stations along the bridge
 	// filter on `target=class_<key>`, so without it a granted Juggernaut would
 	// walk the whole map unable to resupply.
@@ -909,10 +898,6 @@ void SuspensionGrantJuggernaut( CBasePlayer@ pPlayer )
 	if( pClass.hasTeleport )
 		g_EntityFuncs.SetOrigin( pPlayer, pClass.teleport );
 
-	g_szSusJuggerHolder = szHolder;
-	// Shuts the portal behind them, which is what the map does itself on its own
-	// tier: one Juggernaut per round.
-	SuspensionSyncLocks();
 	g_PlayerFuncs.ClientPrintAll( HUD_PRINTTALK,
 		"[AP] " + pPlayer.pev.netname + " took the Juggernaut.\n" );
 }
@@ -920,15 +905,19 @@ void SuspensionGrantJuggernaut( CBasePlayer@ pPlayer )
 /*
 * Watch the portal and the pad, because a booth that does nothing fires nothing.
 *
-* Whichever a player reaches first grants the class; the grant is idempotent, so
-* being caught by both is harmless.
+* Whichever a player reaches first grants the class; a player already holding
+* it is skipped, so being caught by both is harmless.
+*
+* Only the Juggernaut's own two volumes. `g_SusVolumes` also carries every
+* booth's doorway and a box around all of them, and walking those used to hand
+* the Juggernaut to whoever stepped into any booth first.
 */
+const array<string> SUS_JUGGER_VOLUMES = { "portal", "pad" };
+
 void SuspensionWatchJuggernaut()
 {
-	if( !SuspensionJuggernautAllowed() || g_szSusJuggerHolder.Length() > 0 )
+	if( !SuspensionJuggernautAllowed() )
 		return;
-
-	array<string>@ names = g_SusVolumes.getKeys();
 
 	for( int i = 1; i <= g_Engine.maxClients; ++i )
 	{
@@ -943,17 +932,17 @@ void SuspensionWatchJuggernaut()
 		if( pHeld !is null && pHeld.key == g_pArcade.gatedClass )
 			continue;
 
-		for( uint j = 0; j < names.length(); ++j )
+		for( uint j = 0; j < SUS_JUGGER_VOLUMES.length(); ++j )
 		{
 			// `get` rather than indexing: indexing a dictionary yields a
 			// dictionaryValue, which is not something a handle cast can take.
 			APBox@ pBox = null;
-			if( !g_SusVolumes.get( names[j], @pBox ) || pBox is null )
+			if( !g_SusVolumes.get( SUS_JUGGER_VOLUMES[j], @pBox ) || pBox is null )
 				continue;
 			if( pBox.Contains( pPlayer.pev.origin, SUS_PORTAL_PAD ) )
 			{
 				SuspensionGrantJuggernaut( pPlayer );
-				return;
+				break;
 			}
 		}
 	}
