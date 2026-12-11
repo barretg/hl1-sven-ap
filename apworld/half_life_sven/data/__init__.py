@@ -115,6 +115,14 @@ DEFAULT_CAMPAIGN: str = CAMPAIGNS[0]["key"]
 
 CAMPAIGN_OPTIONS: dict[str, str] = {c["key"]: c["option"] for c in CAMPAIGNS}
 
+# `{campaign key: (option, value)}` for campaigns sharing one include toggle, of
+# which a second option picks the one the seed plays. Absent from data built
+# before any existed.
+CAMPAIGN_VARIANTS: dict[str, tuple[str, int]] = {
+    c["key"]: (c["variant"]["option"], c["variant"]["value"])
+    for c in CAMPAIGNS if c.get("variant")
+}
+
 # Melee weapons each campaign could open a run with, as display name ->
 # classnames. `random_starting_weapon` picks one from the campaigns in the seed,
 # which is how you end up starting an Opposing Force run with a pipe wrench.
@@ -145,8 +153,8 @@ def melee_starters_for(
     """Every melee weapon the campaigns in a seed could start you with.
 
     `allow_restricted` lets in weapons that exist only on their own campaign's
-    maps: They Hunger's spanner, and nothing else today. Off by default,
-    because starting with one means empty hands everywhere else.
+    maps: They Hunger's spanner and Afraid of Monsters' knives, hammer and axe.
+    Off by default, because starting with one means empty hands everywhere else.
     """
     starters: dict[str, list[str]] = {}
     for key in campaign_keys:

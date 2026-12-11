@@ -36,6 +36,11 @@ campaign's finale is done.
 Their weapons go into one pool, so Opposing Force's displacer and They Hunger's
 tommy gun turn up in Black Mesa and the Tau cannon turns up in theirs.
 
+Two more are not part of Sven Co-op and have to be installed first (see the setup
+guide): Afraid of Monsters, and its Director's Cut, where
+`aom_directors_cut_ending` picks which of three endings you play. Neither has a
+console in the portal, so you enter their missions with `!warp`.
+
 ## What is Suspension?
 
 An arcade map Sven Co-op ships alongside the campaigns, and an optional extra in
@@ -125,10 +130,13 @@ none: in Sven Co-op it uses Half-Life's, down to the crowbar. Half-Life's
 weapons are in every seed with a campaign in it, even one without Half-Life,
 so a Blue Shift run can still find a crossbow or a Tau cannon.
 
-They Hunger's are the one set that cannot travel. They are custom entities its
+Afraid of Monsters brings five weapons and the Director's Cut twelve, named
+"AoM ..." and "AoM DC ..." so the two berettas are never confused.
+
+They Hunger's and Afraid of Monsters' cannot travel. They are custom entities their
 own maps register rather than weapons the game ships, so they exist only while
-you are playing They Hunger: receive one elsewhere and it is handed to you the
-moment you arrive in an episode.
+you are playing that campaign: receive one elsewhere and it is handed to you the
+moment you arrive there.
 
 `trap_percentage` turns some of that filler into traps, each picked by its own
 `*_trap_weight` (0 leaves one out). There are seven. Like
@@ -172,7 +180,8 @@ Optional items, each behind its own option:
   `air_acceleration_minimum` and each item raises it a step, the last reaching
   `air_acceleration_maximum`. 15 items for the defaults of 10 and 100.
 
-**Locations**: 189 in Half-Life alone, 383 with all four campaigns:
+**Locations**: 189 in Half-Life alone, 383 with the four campaigns Sven Co-op
+ships, plus 34 for Afraid of Monsters and 39 to 45 for the Director's Cut:
 
 - reaching each part of a mission (Surface Tension has five, Office Complex one)
 - completing each mission

@@ -28,6 +28,12 @@ want Half-Life on its own, buy Half-Life.
 | `include_opposing_force` | Opposing Force | 13 | 34 | Worlds Collide |
 | `include_blue_shift` | Blue Shift | 7 | 31 | Power Struggle |
 | `include_they_hunger` | They Hunger | 3 | 19 | Episode 3 |
+| `include_aom_classic` | Afraid of Monsters | 7 | 21 | Heaven |
+| `include_aom_directors_cut` | AoM: Director's Cut | 7 or 8 | 22 to 27 | Heaven |
+
+The two Afraid of Monsters campaigns are not part of Sven Co-op: everyone needs
+the [map pack](http://scmapdb.wikidot.com/map:afraid-of-monsters:director-s-cut)
+first. `aom_directors_cut_ending` picks which of three endings a seed plays.
 
 Half-Life alone is the default, so an existing YAML generates the seed it always
 did. Each enabled campaign opens with one of its own missions, has its own
@@ -112,8 +118,9 @@ See [docs/protocol.md](docs/protocol.md).
 
 ## Locations
 
-Three kinds of location, 383 across all four campaigns (189 of them Half-Life's)
-against at most 70 progression items:
+Three kinds of location, 383 across the four campaigns Sven Co-op ships (189 of
+them Half-Life's) against at most 70 progression items. Afraid of Monsters adds 34
+and its Director's Cut 39 to 45, none of them chargers:
 
 | Type | Count | Fires when |
 | --- | --- | --- |
@@ -171,7 +178,8 @@ change. Adding the three new campaigns appended 213 ids and moved none.
 python -m pytest tests -q
 
 # after editing tools/campaign_layout.py
-python tools/build_campaign_data.py --maps "<Sven Co-op>/svencoop/maps"
+# (the second folder is wherever the Afraid of Monsters maps are installed)
+python tools/build_campaign_data.py --maps "<Sven Co-op>/svencoop/maps" "<Sven Co-op>/svencoop_addon/maps"
 python tools/gen_checkdata.py
 
 # package, and optionally drop straight into an Archipelago install

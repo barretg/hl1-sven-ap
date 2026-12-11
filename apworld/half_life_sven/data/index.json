@@ -1,10 +1,14 @@
 {
- "data_version": "30199be327ce",
+ "data_version": "733bc86a7f52",
  "files": [
   "campaigns/half_life.json",
   "campaigns/opposing_force.json",
   "campaigns/blue_shift.json",
   "campaigns/they_hunger.json",
+  "campaigns/aom_classic.json",
+  "campaigns/aom_dc1.json",
+  "campaigns/aom_dc2.json",
+  "campaigns/aom_dc3.json",
   "campaigns/suspension.json"
  ],
  "items": [
@@ -210,7 +214,8 @@
     "half_life",
     "opposing_force",
     "blue_shift",
-    "they_hunger"
+    "they_hunger",
+    "aom_classic"
    ]
   },
   {
@@ -437,6 +442,251 @@
    ]
   },
   {
+   "id": 7710129,
+   "name": "AoM Knife",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_clknife"
+   ],
+   "campaign": "aom_classic",
+   "campaigns": [
+    "aom_classic"
+   ]
+  },
+  {
+   "id": 7710130,
+   "name": "AoM Beretta",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_clberetta"
+   ],
+   "campaign": "aom_classic",
+   "campaigns": [
+    "aom_classic"
+   ]
+  },
+  {
+   "id": 7710131,
+   "name": "AoM Shotgun",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_clshotgun"
+   ],
+   "campaign": "aom_classic",
+   "campaigns": [
+    "aom_classic"
+   ]
+  },
+  {
+   "id": 7710132,
+   "name": "AoM Desert Eagle",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_cldeagle"
+   ],
+   "campaign": "aom_classic",
+   "campaigns": [
+    "aom_classic"
+   ]
+  },
+  {
+   "id": 7710133,
+   "name": "AoM AK-47",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_clak47"
+   ],
+   "campaign": "aom_classic",
+   "campaigns": [
+    "aom_classic"
+   ]
+  },
+  {
+   "id": 7710134,
+   "name": "AoM DC Knife",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcknife"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710135,
+   "name": "AoM DC Hammer",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dchammer"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710136,
+   "name": "AoM DC Axe",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcaxe"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710137,
+   "name": "AoM DC P228",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcp228"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710138,
+   "name": "AoM DC Beretta",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcberetta"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710139,
+   "name": "AoM DC Glock",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcglock"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710140,
+   "name": "AoM DC Shotgun",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcshotgun"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710141,
+   "name": "AoM DC Desert Eagle",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcdeagle"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710142,
+   "name": "AoM DC Revolver",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcrevolver"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710143,
+   "name": "AoM DC MP5K",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcmp5k"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710144,
+   "name": "AoM DC Uzi",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcuzi"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
+   "id": 7710145,
+   "name": "AoM DC L85A1",
+   "classification": "progression",
+   "group": "weapon",
+   "classnames": [
+    "weapon_dcl85a1"
+   ],
+   "campaign": "aom_dc1",
+   "campaigns": [
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
+   ]
+  },
+  {
    "id": 7710030,
    "name": "HEV Suit",
    "classification": "progression",
@@ -446,7 +696,11 @@
    ],
    "campaigns": [
     "half_life",
-    "they_hunger"
+    "they_hunger",
+    "aom_classic",
+    "aom_dc1",
+    "aom_dc2",
+    "aom_dc3"
    ]
   },
   {
@@ -632,6 +886,51 @@
    "M14",
    "M16A1",
    "Tesla Gun"
+  ],
+  "ranged_aom_classic": [
+   "Glock",
+   ".357 Magnum",
+   "MP5",
+   "Shotgun",
+   "Crossbow",
+   "Tau Cannon",
+   "Gluon Gun",
+   "Hivehand",
+   "Snarks",
+   "Desert Eagle",
+   "SAW",
+   "Sniper Rifle",
+   "Displacer Cannon",
+   "Spore Launcher",
+   "AoM Beretta",
+   "AoM Shotgun",
+   "AoM Desert Eagle",
+   "AoM AK-47"
+  ],
+  "ranged_aom_dc": [
+   "Glock",
+   ".357 Magnum",
+   "MP5",
+   "Shotgun",
+   "Crossbow",
+   "Tau Cannon",
+   "Gluon Gun",
+   "Hivehand",
+   "Snarks",
+   "Desert Eagle",
+   "SAW",
+   "Sniper Rifle",
+   "Displacer Cannon",
+   "Spore Launcher",
+   "AoM DC P228",
+   "AoM DC Beretta",
+   "AoM DC Glock",
+   "AoM DC Shotgun",
+   "AoM DC Desert Eagle",
+   "AoM DC Revolver",
+   "AoM DC MP5K",
+   "AoM DC Uzi",
+   "AoM DC L85A1"
   ],
   "heavy": [
    "RPG",

@@ -161,6 +161,10 @@ class Campaign:
     # name)]}`: sent when the map fires that targetname. Each trigger type has
     # its own YAML switch.
     fired_checks: dict[str, list[tuple[str, str, str]]] = field(default_factory=dict)
+    # `(option, value)` when several campaigns share one include toggle and a
+    # second option picks between them. Afraid of Monsters: Director's Cut is
+    # three near-copies of one campaign, one per ending, and a seed plays one.
+    variant: tuple[str, int] | None = None
 
 
 HALF_LIFE = Campaign(
@@ -584,7 +588,138 @@ THEY_HUNGER = Campaign(
     },
 )
 
-CAMPAIGNS: list[Campaign] = [HALF_LIFE, OPPOSING_FORCE, BLUE_SHIFT, THEY_HUNGER]
+# Afraid of Monsters is not shipped with Sven Co-op: the player installs it. One
+# download holds two campaigns, Classic and Director's Cut, with their own maps
+# and their own script-registered weapons. The portal has no console for either,
+# so `!warp` is the only way in.
+#
+# Both map scripts hand out a loadout on spawn, which the plugin's own spawn
+# sweep takes back off like any campaign .cfg's. Neither has chargers or a suit.
+AOM_CLASSIC = Campaign(
+    key="aom_classic",
+    name="Afraid of Monsters",
+    option="include_aom_classic",
+    missions_option="aom_classic_missions_required",
+    chapters=[
+        ("aomc_prologue", "AoM: Prologue", ["aom_training", "aom_intro", "aom_nightmare"]),
+        ("aomc_hospital", "AoM: Hospital", ["aom_hospital", "aom_hospital2", "aom_garage"]),
+        ("aomc_alleys", "AoM: Alleys", ["aom_backalley", "aom_darkalley"]),
+        ("aomc_city", "AoM: City", ["aom_city", "aom_city2", "aom_city3"]),
+        ("aomc_sick", "AoM: Sick", ["aom_sick", "aom_sick2", "aom_sick3"]),
+        ("aomc_forest", "AoM: Forest",
+         ["aom_forest", "aom_forhouse", "aom_forest2", "aom_forest3"]),
+        ("aomc_heaven", "AoM: Heaven", ["aom_heaven1", "aom_heaven2", "aom_end"]),
+    ],
+    consoles=[None] * 7,
+    goal_chapter="aomc_heaven",
+    intro_chapter="aomc_prologue",
+    endgame_chapters=["aomc_heaven"],
+    short="aom",
+    weapons={
+        "AoM Knife": ["weapon_clknife"],
+        "AoM Beretta": ["weapon_clberetta"],
+        "AoM Shotgun": ["weapon_clshotgun"],
+        "AoM Desert Eagle": ["weapon_cldeagle"],
+        "AoM AK-47": ["weapon_clak47"],
+    },
+    script_weapons=True,
+    # No crowbar lies in either campaign's maps, but the game ships it and it is
+    # the one melee weapon that works in every campaign of a seed.
+    melee={"Crowbar": ["weapon_crowbar"], "AoM Knife": ["weapon_clknife"]},
+    # The hospital is where the first guns are, so it and the prologue stay
+    # enterable with a melee weapon.
+    gates={
+        key: {"strict": ["ranged_aom_classic"]}
+        for key in ("aomc_alleys", "aomc_city", "aomc_sick", "aomc_forest", "aomc_heaven")
+    },
+)
+
+AOM_DC_WEAPONS: dict[str, list[str]] = {
+    "AoM DC Knife": ["weapon_dcknife"],
+    "AoM DC Hammer": ["weapon_dchammer"],
+    "AoM DC Axe": ["weapon_dcaxe"],
+    "AoM DC P228": ["weapon_dcp228"],
+    "AoM DC Beretta": ["weapon_dcberetta"],
+    "AoM DC Glock": ["weapon_dcglock"],
+    "AoM DC Shotgun": ["weapon_dcshotgun"],
+    "AoM DC Desert Eagle": ["weapon_dcdeagle"],
+    "AoM DC Revolver": ["weapon_dcrevolver"],
+    "AoM DC MP5K": ["weapon_dcmp5k"],
+    "AoM DC Uzi": ["weapon_dcuzi"],
+    "AoM DC L85A1": ["weapon_dcl85a1"],
+}
+
+
+def aom_directors_cut(ending: int, middle: list[tuple[str, str, list[str]]],
+                      forest: list[str]) -> Campaign:
+    """One ending's run. Each ending has its own copy of every map, and they
+    differ only between the sewer and the forest."""
+    def chapter(key: str, name: str, maps: list[str]) -> tuple[str, str, list[str]]:
+        return (f"aomdc{ending}_{key}", f"AoM DC{ending}: {name}",
+                [f"aomdc_{ending}{m}" for m in maps])
+
+    chapters = [
+        chapter("prologue", "Prologue", ["training", "intro", "nightmare"]),
+        chapter("hospital", "Hospital", ["hospital", "hospital2", "garage"]),
+        chapter("alleys", "Alleys", ["backalley", "darkalley", "sewer"]),
+        *(chapter(*entry) for entry in middle),
+        chapter("forest", "Forest",
+                forest + ["afterforest", "angforest", "forhouse", "forest2", "forest3"]),
+        chapter("heaven", "Heaven", ["heaven1", "heaven2", "end"]),
+    ]
+    goal = chapters[-1][0]
+    return Campaign(
+        key=f"aom_dc{ending}",
+        name=f"AoM Director's Cut (Ending {ending})",
+        option="include_aom_directors_cut",
+        variant=("aom_directors_cut_ending", ending),
+        missions_option="aom_directors_cut_missions_required",
+        chapters=chapters,
+        consoles=[None] * len(chapters),
+        goal_chapter=goal,
+        intro_chapter=chapters[0][0],
+        endgame_chapters=[goal],
+        short=f"dc{ending}",
+        weapons=AOM_DC_WEAPONS,
+        script_weapons=True,
+        melee={
+            "Crowbar": ["weapon_crowbar"],
+            **{name: AOM_DC_WEAPONS[name]
+               for name in ("AoM DC Knife", "AoM DC Hammer", "AoM DC Axe")},
+        },
+        # Every L85A1 the maps place shares its spot with the map's own setup
+        # entities, not with anything a player walks past.
+        no_first_check=["AoM DC L85A1"],
+        gates={key: {"strict": ["ranged_aom_dc"]} for key, _, _ in chapters[2:]},
+    )
+
+
+# Ending 4 is not a choice: it is a voted side door late in the other three.
+AOM_DC1 = aom_directors_cut(
+    1,
+    [("city", "City", ["city", "city2", "cityx"]),
+     ("road", "Road", ["ridingcar", "carforest"])],
+    [],
+)
+AOM_DC2 = aom_directors_cut(
+    2,
+    [("city", "City", ["city", "city2", "city3"]),
+     ("sick", "Sick", ["sick", "sick2"]),
+     ("garden", "Garden", ["sorgarden", "sorgarden2"])],
+    ["arforest"],
+)
+AOM_DC3 = aom_directors_cut(
+    3,
+    [("city", "City", ["city", "city2", "city3", "city4", "cityz"]),
+     ("sick", "Sick", ["sick", "sick2"]),
+     ("garden", "Garden", ["sorgarden", "sorgarden2"])],
+    ["arforest"],
+)
+
+CAMPAIGNS: list[Campaign] = [
+    HALF_LIFE, OPPOSING_FORCE, BLUE_SHIFT, THEY_HUNGER,
+    AOM_CLASSIC, AOM_DC1, AOM_DC2, AOM_DC3,
+]
 
 # The campaign that is always safe to fall back on when a YAML disables
 # everything. Also the one whose data predates the others, hence its ids.
@@ -659,10 +794,15 @@ WEAPON_ITEMS: dict[str, list[str]] = {
     for name, classnames in campaign.weapons.items()
 }
 
+# Every campaign that declares a weapon, the first one being who introduced it.
+# More than one only for the Director's Cut endings, which share an arsenal.
+WEAPON_DECLARERS: dict[str, list[str]] = {}
+for _campaign in CAMPAIGNS:
+    for _name in _campaign.weapons:
+        WEAPON_DECLARERS.setdefault(_name, []).append(_campaign.key)
+
 WEAPON_CAMPAIGN: dict[str, str] = {
-    name: campaign.key
-    for campaign in CAMPAIGNS
-    for name in campaign.weapons
+    name: keys[0] for name, keys in WEAPON_DECLARERS.items()
 }
 
 # Weapons that may only be handed over on their own campaign's maps, as
@@ -674,10 +814,10 @@ WEAPON_CAMPAIGN: dict[str, str] = {
 # make. They still shuffle inside a They Hunger seed; they just cannot travel.
 # Everything Half-Life and Opposing Force ship is in server.dll and travels fine.
 RESTRICTED_CLASSNAMES: dict[str, list[str]] = {
-    classname: [campaign.key]
+    classname: WEAPON_DECLARERS[name]
     for campaign in CAMPAIGNS
     if campaign.script_weapons
-    for classnames in campaign.weapons.values()
+    for name, classnames in campaign.weapons.items()
     for classname in classnames
 }
 
@@ -905,6 +1045,16 @@ RANGED_WEAPONS_THEY_HUNGER = RANGED_WEAPONS + [
     "Tesla Gun",
 ]
 
+# The same again for Afraid of Monsters, whose guns are just as tied to its maps.
+RANGED_WEAPONS_AOM_CLASSIC = RANGED_WEAPONS + [
+    "AoM Beretta", "AoM Shotgun", "AoM Desert Eagle", "AoM AK-47",
+]
+RANGED_WEAPONS_AOM_DC = RANGED_WEAPONS + [
+    "AoM DC P228", "AoM DC Beretta", "AoM DC Glock", "AoM DC Shotgun",
+    "AoM DC Desert Eagle", "AoM DC Revolver", "AoM DC MP5K", "AoM DC Uzi",
+    "AoM DC L85A1",
+]
+
 EXPLOSIVES = ["RPG", "Hand Grenade", "Satchel Charge", "Tripmine", "Spore Launcher"]
 
 # Usable while swimming: the crowbar is, but ichthyosaurs realistically are not
@@ -950,6 +1100,8 @@ WEAPON_CARRIERS: dict[str, list[str]] = {
 REQUIREMENT_GROUPS: dict[str, list[str]] = {
     "ranged": RANGED_WEAPONS,
     "ranged_they_hunger": RANGED_WEAPONS_THEY_HUNGER,
+    "ranged_aom_classic": RANGED_WEAPONS_AOM_CLASSIC,
+    "ranged_aom_dc": RANGED_WEAPONS_AOM_DC,
     "heavy": HEAVY_WEAPONS,
     "explosives": EXPLOSIVES,
     "underwater": UNDERWATER_WEAPONS,

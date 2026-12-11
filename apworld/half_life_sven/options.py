@@ -16,7 +16,10 @@ from Options import (
 
 from .data import AIR_ACCELERATE_CAP, unlockable_chapters_of
 
-_CAMPAIGN_KEYS = ("half_life", "opposing_force", "blue_shift", "they_hunger")
+_CAMPAIGN_KEYS = (
+    "half_life", "opposing_force", "blue_shift", "they_hunger",
+    "aom_classic", "aom_dc1", "aom_dc2", "aom_dc3",
+)
 
 # Each campaign's own ceiling: the missions that can be finished before its seal
 # opens. That is everything except the finale, and except any mission sealed
@@ -83,6 +86,33 @@ class TheyHungerMissionsRequired(Range):
     range_start = 1
     range_end = _MAX["they_hunger"]
     default = _MAX["they_hunger"]
+
+
+class AomClassicMissionsRequired(Range):
+    """How many Afraid of Monsters missions open its finale, Heaven.
+
+    Independent of every other campaign's setting. Ignored unless Afraid of
+    Monsters is in the seed. Lowered to fit when the intro mission is excluded.
+    """
+
+    display_name = "Afraid of Monsters Missions Required"
+    range_start = 1
+    range_end = _MAX["aom_classic"]
+    default = _MAX["aom_classic"]
+
+
+class AomDirectorsCutMissionsRequired(Range):
+    """How many Director's Cut missions open its finale, Heaven.
+
+    Independent of every other campaign's setting. Ignored unless the Director's
+    Cut is in the seed. Ending 1 has one mission fewer than endings 2 and 3; a
+    number above what the chosen ending has is lowered to fit.
+    """
+
+    display_name = "AoM Director's Cut Missions Required"
+    range_start = 1
+    range_end = max(_MAX["aom_dc1"], _MAX["aom_dc2"], _MAX["aom_dc3"])
+    default = max(_MAX["aom_dc1"], _MAX["aom_dc2"], _MAX["aom_dc3"])
 
 
 class LogicDifficulty(Choice):
@@ -173,6 +203,54 @@ class IncludeTheyHunger(Toggle):
     display_name = "Include They Hunger"
 
 
+class IncludeAomClassic(Toggle):
+    """Include the original Afraid of Monsters campaign in the seed.
+
+    **Not part of Sven Co-op.** Everyone playing has to install the Afraid of
+    Monsters map pack first; see the setup guide.
+
+    7 missions across 21 maps, ending at Heaven, and five weapons of its own. It
+    has no terminals in the hub: use `!warp aom 1` and so on.
+    """
+
+    display_name = "Include Afraid of Monsters"
+
+
+class IncludeAomDirectorsCut(Toggle):
+    """Include Afraid of Monsters: Director's Cut in the seed.
+
+    **Not part of Sven Co-op.** It comes in the same map pack as the original,
+    which everyone playing has to install first; see the setup guide.
+
+    7 or 8 missions across 22 to 27 maps, depending on the ending, and twelve
+    weapons of its own. It has no terminals in the hub: use `!warp dc1 1` for
+    ending 1, `!warp dc2 1` for ending 2 and `!warp dc3 1` for ending 3.
+    """
+
+    display_name = "Include AoM: Director's Cut"
+
+
+class AomDirectorsCutEnding(Choice):
+    """Which Director's Cut ending the seed plays.
+
+    Each ending is its own copy of the campaign with a different middle. Ignored
+    unless the Director's Cut is in the seed.
+
+    - Ending 1: 7 missions, 22 maps, with the car ride.
+    - Ending 2: 8 missions, 25 maps.
+    - Ending 3: 8 missions, 27 maps, the longest.
+
+    Ending 4 is a hidden door late in the other three and is not part of the
+    randomizer.
+    """
+
+    display_name = "AoM Director's Cut Ending"
+    option_ending_1 = 1
+    option_ending_2 = 2
+    option_ending_3 = 3
+    default = 3
+
+
 class ExcludeIntroMissions(DefaultOnToggle):
     """Leave every campaign's scene-setting mission out of the seed.
 
@@ -181,6 +259,7 @@ class ExcludeIntroMissions(DefaultOnToggle):
     - **Black Mesa Inbound** (Half-Life): the tram ride in.
     - **Incoming** (Opposing Force): the osprey ride in.
     - **Living Quarters Outbound** (Blue Shift): the tram ride the other way.
+    - **Prologue** (both Afraid of Monsters campaigns): training and the dream.
 
     Note that these missions don't have terminals in the hub and can only be
     reached via the '!warp' command.
@@ -227,10 +306,11 @@ class RandomStartingWeapon(DefaultOnToggle):
 class AllowRestrictedStartingWeapon(Toggle):
     """Let `random_starting_weapon` also roll a campaign's own melee weapon.
 
-    Today that means exactly one thing: They Hunger's spanner, and only when They
-    Hunger is in the seed. It is a weapon its maps register themselves rather
-    than one the game ships, so it does not exist anywhere else. If you start with
-    it you are empty-handed in every other campaign until a real weapon arrives.
+    Today that means They Hunger's spanner and Afraid of Monsters' knives, hammer
+    and axe, each only when its campaign is in the seed. Their maps register them
+    rather than the game shipping them, so they do not exist anywhere else. If you
+    start with one you are empty-handed in every other campaign until a real
+    weapon arrives.
 
     Anything past the point you would have picked up your first melee weapon is 
     technically out of logic until you are given something, so this is off unless 
@@ -727,6 +807,11 @@ class HalfLifeSvenOptions(PerGameCommonOptions):
     opposing_force_missions_required: OpposingForceMissionsRequired
     blue_shift_missions_required: BlueShiftMissionsRequired
     they_hunger_missions_required: TheyHungerMissionsRequired
+    include_aom_classic: IncludeAomClassic
+    aom_classic_missions_required: AomClassicMissionsRequired
+    include_aom_directors_cut: IncludeAomDirectorsCut
+    aom_directors_cut_ending: AomDirectorsCutEnding
+    aom_directors_cut_missions_required: AomDirectorsCutMissionsRequired
     logic_difficulty: LogicDifficulty
     exclude_intro_missions: ExcludeIntroMissions
     include_black_mesa_inbound: IncludeBlackMesaInbound

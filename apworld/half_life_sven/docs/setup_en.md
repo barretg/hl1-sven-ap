@@ -103,6 +103,10 @@ all of them. Each is a YAML toggle:
 | `include_opposing_force` | Opposing Force | 13 | Worlds Collide |
 | `include_blue_shift` | Blue Shift | 7 | Power Struggle |
 | `include_they_hunger` | They Hunger | 3 | Episode 3 |
+| `include_aom_classic` | Afraid of Monsters | 7 | Heaven |
+| `include_aom_directors_cut` | Afraid of Monsters: Director's Cut | 7 or 8 | Heaven |
+
+The last two do not ship with Sven Co-op; [install them first](#installing-afraid-of-monsters).
 
 Only Half-Life is on by default, so a YAML written before this existed generates
 exactly the seed it always did. Switch every campaign off and Half-Life comes
@@ -120,6 +124,39 @@ will fail the moment someone warps into it, so check before you generate.
 | Opposing Force | 12 | `of0a0` … `of6a4b` | `svencoop/maps/of0a0.bsp` |
 | Blue Shift | 7 | `ba_tram1` … `ba_outro` | `svencoop/maps/ba_tram1.bsp` |
 | They Hunger | 3 | `th_ep1_00` … `th_ep3_07` | `svencoop/maps/th_ep1_00.bsp` |
+| Afraid of Monsters | 7 | `aom_training` … `aom_end` | `svencoop_addon/maps/aom_training.bsp` |
+| AoM: Director's Cut | 7 or 8 | `aomdc_1training` … `aomdc_3end` | `svencoop_addon/maps/aomdc_1training.bsp` |
+
+### Installing Afraid of Monsters
+
+Both campaigns come in one map pack, about 340 MB, made by Zorbos and others for
+Sven Co-op.
+
+1. Open its page on
+   [the Sven Co-op Map Database](http://scmapdb.wikidot.com/map:afraid-of-monsters:director-s-cut)
+   and download the main file under **Fixed package** (v6.1.2).
+2. Extract it into `Sven Co-op/svencoop_addon`, so that `maps`, `models`,
+   `scripts`, `sound` and `sprites` sit directly inside that folder.
+3. Check that `svencoop_addon/maps/aom_training.bsp` exists.
+
+Skip the NIGHTMARE package: it changes the maps and the randomizer was not built
+against it. The flashlight and bleed-out plugins are optional, and no check needs
+them. Friends who join can download the pack from your server, but installing it
+themselves is much faster.
+
+For the Director's Cut, `aom_directors_cut_ending` picks ending 1, 2 or 3. Each is
+its own copy of the campaign and only the one you picked is in the seed. Late in
+each run the game offers a side route to a fourth ending: do not take it, since
+none of its maps count.
+
+Neither campaign has a console in the hub. Use `!warp aom 1` for Afraid of
+Monsters, and `!warp dc1 1`, `!warp dc2 1` or `!warp dc3 1` for the Director's Cut,
+matching your ending. Mission 0 of each is the prologue.
+
+A seed of one Afraid of Monsters campaign and nothing else is small. It fits the
+default options, but turning on every optional item at once, progressive air
+acceleration above all, makes more items than there are checks and generation
+stops with an error. Add another campaign or switch some of them off.
 
 **Some missions have no hub console and are reached by `!warp` alone.** No
 campaign has a panel for its intro, and Opposing Force has two more gaps besides:
@@ -166,6 +203,9 @@ They Hunger map. Receive a tesla gun while you are in Black Mesa and it is
 waiting for you the moment you warp to an episode. Nothing is lost, and nothing
 in Half-Life's or Opposing Force's logic ever expects one.
 
+**Afraid of Monsters works the same way.** Its weapons, and the Director's Cut's
+twelve, exist only on their own maps and wait for you there.
+
 **They Hunger also reskins the weapons it borrows**, so a few checks are named
 for what you see rather than what the engine calls it. The crowbar is an
 umbrella, the pipe wrench is a shovel, and hand grenades are sticks of TNT. They
@@ -175,7 +215,8 @@ swing a shovel in Episode 1 and a wrench in Black Mesa.
 **Missions Required is per campaign and the settings are independent.**
 `missions_required` is Half-Life's and opens Nihilanth;
 `opposing_force_missions_required`, `blue_shift_missions_required` and
-`they_hunger_missions_required` do the same for theirs. Finishing Opposing Force
+`they_hunger_missions_required`, `aom_classic_missions_required` and
+`aom_directors_cut_missions_required` do the same for theirs. Finishing Opposing Force
 missions does nothing for Nihilanth.
 
 They Hunger is the thin one. Under strict logic its Episode 1 is enterable with a
@@ -190,7 +231,9 @@ drawn from every campaign in the seed.
 
 **`random_starting_weapon`** swaps the crowbar for a random melee weapon from the
 campaigns you enabled: Opposing Force's pipe wrench or combat knife, They
-Hunger's spanner, or the crowbar anyway. With only Half-Life or Blue Shift on
+Hunger's spanner, Afraid of Monsters' knives, hammer or axe, or the crowbar
+anyway. Those that exist only on their own maps, the spanner and all of Afraid of
+Monsters', also need `allow_restricted_starting_weapon`. With only Half-Life or Blue Shift on
 there is nothing else to pick and the setting changes nothing.
 
 Whatever it lands on replaces the crowbar rather than joining it. Crowbars in the
@@ -267,11 +310,13 @@ that part rather than at the start of the mission. Only parts you have already
 reached: the mission has to be unlocked *and* you have to have stood in that part
 before, so this is for going back, never for skipping ahead.
 
-`!warp` numbers run across all campaigns: 0-17 Half-Life, 18-27 Opposing Force,
-28-33 Blue Shift, 34-36 They Hunger. Half-Life's are unchanged, and `!ap` prints
+`!warp` numbers run across all campaigns: 0-17 Half-Life, 18-29 Opposing Force,
+30-36 Blue Shift, 37-39 They Hunger, 40-46 Afraid of Monsters, then 47-53, 54-61 and
+62-69 for Director's Cut endings 1, 2 and 3. Half-Life's are unchanged, and `!ap` prints
 the numbers grouped by campaign. Each mission is also numbered within its own
 game, which is what `!warp hl 5`, `!warp of 3`, `!warp bs 2` and `!warp th 1`
-take: from 0 for a game with an intro mission (so the number matches its hub
+take (`aom`, `dc1`, `dc2` and `dc3` for Afraid of Monsters): from 0 for a game with
+an intro mission (so the number matches its hub
 console), from 1 for They Hunger.
 
 `!tracker` only lists checks the seed actually contains, so `chargesanity: false`

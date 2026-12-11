@@ -1,8 +1,9 @@
 """Archipelago world for the single-player campaigns shipped in Sven Co-op.
 
 The Sven Co-op campaign portal (`-sp_campaign_portal`) is the hub, and it fronts
-four campaigns: Half-Life, Opposing Force, Blue Shift and They Hunger. A YAML
-toggle decides which of them a seed contains.
+four campaigns: Half-Life, Opposing Force, Blue Shift and They Hunger. Afraid of
+Monsters and its Director's Cut are two more the player installs separately and
+reaches by `!warp`. A YAML toggle decides which of them a seed contains.
 
 Within each, a mission is locked until its unlock item arrives and weapons must
 be received before they can be picked up. Every enabled campaign hands you one of
@@ -29,6 +30,7 @@ from .data import (
     CAMPAIGNS,
     CAMPAIGN_MISSION_OPTIONS,
     CAMPAIGN_OPTIONS,
+    CAMPAIGN_VARIANTS,
     CHAPTERS,
     CHARGER_TRIGGER,
     DEFAULT_CAMPAIGN,
@@ -77,6 +79,9 @@ from .options import (
     AirAccelerationMaximum,
     AirAccelerationMinimum,
     AllowRestrictedStartingWeapon,
+    AomClassicMissionsRequired,
+    AomDirectorsCutEnding,
+    AomDirectorsCutMissionsRequired,
     BlueShiftMissionsRequired,
     BotSwarmTrapWeight,
     ButterfingersReissue,
@@ -85,6 +90,8 @@ from .options import (
     HalfLifeSvenOptions,
     HeadcrabTrapWeight,
     BunnyHopTrapWeight,
+    IncludeAomClassic,
+    IncludeAomDirectorsCut,
     IncludeBlueShift,
     IncludeHalfLife,
     IncludeMicrowave,
@@ -174,6 +181,13 @@ class HalfLifeSvenWeb(WebWorld):
              IncludeOpposingForce, OpposingForceMissionsRequired,
              IncludeBlueShift, BlueShiftMissionsRequired,
              IncludeTheyHunger, TheyHungerMissionsRequired],
+        ),
+        # Campaigns Sven Co-op does not ship, which the player installs first.
+        OptionGroup(
+            "Other Campaigns",
+            [IncludeAomClassic, AomClassicMissionsRequired,
+             IncludeAomDirectorsCut, AomDirectorsCutEnding,
+             AomDirectorsCutMissionsRequired],
         ),
         OptionGroup(
             "Item Pool",
@@ -293,12 +307,22 @@ class HalfLifeSvenWorld(World):
         """
         return slot_data
 
+    def campaign_enabled(self, key: str) -> bool:
+        """Whether the YAML asks for this campaign, by its toggle and, where
+        several share that toggle, by the option that picks between them."""
+        if not getattr(self.options, CAMPAIGN_OPTIONS[key]):
+            return False
+        if key not in CAMPAIGN_VARIANTS:
+            return True
+        option, value = CAMPAIGN_VARIANTS[key]
+        return getattr(self.options, option).value == value
+
     def generate_early(self) -> None:
         passthrough = self.tracker_passthrough
 
         self.included_campaigns = [
             campaign["key"] for campaign in CAMPAIGNS
-            if getattr(self.options, CAMPAIGN_OPTIONS[campaign["key"]])
+            if self.campaign_enabled(campaign["key"])
         ]
         if passthrough and passthrough.get("campaigns"):
             self.included_campaigns = [

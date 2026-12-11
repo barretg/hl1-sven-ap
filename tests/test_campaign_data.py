@@ -149,7 +149,11 @@ the hub simply has no `of_ch06`. What must never happen is a console
     listed twice or pointing past the end of the mission list, which is how the
     panels came to be off by one.
     """
-    counts = {"half_life": 17, "opposing_force": 10, "blue_shift": 6, "they_hunger": 3}
+    # Afraid of Monsters is not one of the portal's campaigns and has none at all.
+    counts = {
+        "half_life": 17, "opposing_force": 10, "blue_shift": 6, "they_hunger": 3,
+        "aom_classic": 0, "aom_dc1": 0, "aom_dc2": 0, "aom_dc3": 0,
+    }
 
     for entry in campaign["campaigns"]:
         assert len(entry["consoles"]) == counts[entry["key"]], entry["key"]
@@ -523,7 +527,8 @@ def test_melee_starters_exist_in_their_campaigns_maps(campaign: dict) -> None:
     """`random_starting_weapon` picks from these, so they have to be real.
 
     A campaign that could open you with a weapon its own maps never contain would
-    be handing out something the engine may not have loaded.
+    be handing out something the engine may not have loaded. The crowbar is the
+    exception: every seed without a random start opens on it, on any map.
     """
     maps_by_campaign: dict[str, set[str]] = {}
     for chapter in campaign["chapters"]:
@@ -543,6 +548,8 @@ def test_melee_starters_exist_in_their_campaigns_maps(campaign: dict) -> None:
     for entry in campaign["campaigns"]:
         assert entry["melee"], entry["key"]
         for name, classnames in entry["melee"].items():
+            if classnames == ["weapon_crowbar"]:
+                continue
             anchored = set().union(*(weapon_maps[c] for c in classnames))
             assert anchored & maps_by_campaign[entry["key"]], f"{entry['key']}: {name}"
 
@@ -652,6 +659,8 @@ def test_a_script_registered_melee_starter_belongs_to_its_own_campaign(
 ) -> None:
     """They Hunger may open you with its spanner; nobody else may.
 
+    The Director's Cut endings share one arsenal, so each of them owns it.
+
     A script-registered weapon does not exist outside its own maps, so starting
     with one means empty hands everywhere else. That is accepted for the campaign
     that owns the weapon: it is only reachable when that campaign is in the
@@ -663,7 +672,11 @@ def test_a_script_registered_melee_starter_belongs_to_its_own_campaign(
         for name, classnames in entry["melee"].items():
             for classname in classnames:
                 if classname in restricted:
-                    assert restricted[classname] == [entry["key"]], f"{entry['key']}: {name}"
+                    assert entry["key"] in restricted[classname], f"{entry['key']}: {name}"
+                    owners = [
+                        c for c in campaign["campaigns"] if c["key"] in restricted[classname]
+                    ]
+                    assert len({c["option"] for c in owners}) == 1, name
 
 
 def test_every_campaign_can_open_with_a_weapon_that_works_everywhere(
@@ -678,6 +691,40 @@ def test_every_campaign_can_open_with_a_weapon_that_works_everywhere(
             if not set(classnames) & restricted
         ]
         assert portable, entry["key"]
+
+
+def test_campaigns_sharing_a_toggle_are_told_apart(campaign: dict) -> None:
+    """Two campaigns on one include option need a second option to pick by."""
+    by_option: dict[str, list[dict]] = {}
+    for entry in campaign["campaigns"]:
+        by_option.setdefault(entry["option"], []).append(entry)
+
+    for option, entries in by_option.items():
+        if len(entries) == 1:
+            assert "variant" not in entries[0], option
+            continue
+        assert len({e["variant"]["option"] for e in entries}) == 1, option
+        assert len({e["variant"]["value"] for e in entries}) == len(entries), option
+
+
+def test_campaign_short_names_are_unique(campaign: dict) -> None:
+    """`!warp dc2 1` has to mean one campaign."""
+    shorts = [entry["short"] for entry in campaign["campaigns"]]
+    assert len(set(shorts)) == len(shorts)
+
+
+def test_directors_cut_endings_share_weapons_but_no_maps(campaign: dict) -> None:
+    endings = {"aom_dc1", "aom_dc2", "aom_dc3"}
+    maps = [m for c in campaign["chapters"] if c["campaign"] in endings for m in c["maps"]]
+    assert len(set(maps)) == len(maps)
+
+    weapons = [
+        i for i in campaign["items"]
+        if i.get("group") == "weapon" and i["classnames"][0].startswith("weapon_dc")
+    ]
+    assert len(weapons) == 12
+    for item in weapons:
+        assert set(item["campaigns"]) == endings, item["name"]
 
 
 def test_no_item_or_check_exists_for_a_weapon_the_game_lacks(campaign: dict) -> None:

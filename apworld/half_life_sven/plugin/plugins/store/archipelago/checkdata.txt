@@ -21,11 +21,15 @@
 #   G|<arcade>|<part>|<targetname>|<classname>   the Juggernaut seal
 #   E|<arcade>|<class>|<field>|<value>  how to grant a class without its booth
 V|6
-D|30199be327ce
+D|733bc86a7f52
 M|half_life|Half-Life|nihilanth|hl|1
 M|opposing_force|Opposing Force|of_worlds_collide|of|1
 M|blue_shift|Blue Shift|bs_leap_of_faith|bs|1
 M|they_hunger|They Hunger|th_episode_3|th|0
+M|aom_classic|Afraid of Monsters|aomc_heaven|aom|1
+M|aom_dc1|AoM Director's Cut (Ending 1)|aomdc1_heaven|dc1|1
+M|aom_dc2|AoM Director's Cut (Ending 2)|aomdc2_heaven|dc2|1
+M|aom_dc3|AoM Director's Cut (Ending 3)|aomdc3_heaven|dc3|1
 C|0|black_mesa_inbound|Black Mesa Inbound|hl_c00|0|half_life||0
 C|1|anomalous_materials|Anomalous Materials|hl_c01_a1,hl_c01_a2|0|half_life||0
 C|2|unforeseen_consequences|Unforeseen Consequences|hl_c02_a1,hl_c02_a2|0|half_life||0
@@ -66,6 +70,36 @@ C|36|bs_leap_of_faith|A Leap Of Faith|ba_outro|1|blue_shift|bs_power_struggle|1
 C|37|th_episode_1|They Hunger: Episode 1|th_ep1_00,th_ep1_01,th_ep1_02,th_ep1_03,th_ep1_04,th_ep1_05|0|they_hunger||0
 C|38|th_episode_2|They Hunger: Episode 2|th_ep2_00,th_ep2_01,th_ep2_02,th_ep2_03,th_ep2_04|0|they_hunger||0
 C|39|th_episode_3|They Hunger: Episode 3|th_ep3_00,th_ep3_01,th_ep3_02,th_ep3_03,th_ep3_04,th_ep3_05,th_ep3_06,th_ep3_07|1|they_hunger||0
+C|40|aomc_prologue|AoM: Prologue|aom_training,aom_intro,aom_nightmare|0|aom_classic||0
+C|41|aomc_hospital|AoM: Hospital|aom_hospital,aom_hospital2,aom_garage|0|aom_classic||0
+C|42|aomc_alleys|AoM: Alleys|aom_backalley,aom_darkalley|0|aom_classic||0
+C|43|aomc_city|AoM: City|aom_city,aom_city2,aom_city3|0|aom_classic||0
+C|44|aomc_sick|AoM: Sick|aom_sick,aom_sick2,aom_sick3|0|aom_classic||0
+C|45|aomc_forest|AoM: Forest|aom_forest,aom_forhouse,aom_forest2,aom_forest3|0|aom_classic||0
+C|46|aomc_heaven|AoM: Heaven|aom_heaven1,aom_heaven2,aom_end|1|aom_classic||1
+C|47|aomdc1_prologue|AoM DC1: Prologue|aomdc_1training,aomdc_1intro,aomdc_1nightmare|0|aom_dc1||0
+C|48|aomdc1_hospital|AoM DC1: Hospital|aomdc_1hospital,aomdc_1hospital2,aomdc_1garage|0|aom_dc1||0
+C|49|aomdc1_alleys|AoM DC1: Alleys|aomdc_1backalley,aomdc_1darkalley,aomdc_1sewer|0|aom_dc1||0
+C|50|aomdc1_city|AoM DC1: City|aomdc_1city,aomdc_1city2,aomdc_1cityx|0|aom_dc1||0
+C|51|aomdc1_road|AoM DC1: Road|aomdc_1ridingcar,aomdc_1carforest|0|aom_dc1||0
+C|52|aomdc1_forest|AoM DC1: Forest|aomdc_1afterforest,aomdc_1angforest,aomdc_1forhouse,aomdc_1forest2,aomdc_1forest3|0|aom_dc1||0
+C|53|aomdc1_heaven|AoM DC1: Heaven|aomdc_1heaven1,aomdc_1heaven2,aomdc_1end|1|aom_dc1||1
+C|54|aomdc2_prologue|AoM DC2: Prologue|aomdc_2training,aomdc_2intro,aomdc_2nightmare|0|aom_dc2||0
+C|55|aomdc2_hospital|AoM DC2: Hospital|aomdc_2hospital,aomdc_2hospital2,aomdc_2garage|0|aom_dc2||0
+C|56|aomdc2_alleys|AoM DC2: Alleys|aomdc_2backalley,aomdc_2darkalley,aomdc_2sewer|0|aom_dc2||0
+C|57|aomdc2_city|AoM DC2: City|aomdc_2city,aomdc_2city2,aomdc_2city3|0|aom_dc2||0
+C|58|aomdc2_sick|AoM DC2: Sick|aomdc_2sick,aomdc_2sick2|0|aom_dc2||0
+C|59|aomdc2_garden|AoM DC2: Garden|aomdc_2sorgarden,aomdc_2sorgarden2|0|aom_dc2||0
+C|60|aomdc2_forest|AoM DC2: Forest|aomdc_2arforest,aomdc_2afterforest,aomdc_2angforest,aomdc_2forhouse,aomdc_2forest2,aomdc_2forest3|0|aom_dc2||0
+C|61|aomdc2_heaven|AoM DC2: Heaven|aomdc_2heaven1,aomdc_2heaven2,aomdc_2end|1|aom_dc2||1
+C|62|aomdc3_prologue|AoM DC3: Prologue|aomdc_3training,aomdc_3intro,aomdc_3nightmare|0|aom_dc3||0
+C|63|aomdc3_hospital|AoM DC3: Hospital|aomdc_3hospital,aomdc_3hospital2,aomdc_3garage|0|aom_dc3||0
+C|64|aomdc3_alleys|AoM DC3: Alleys|aomdc_3backalley,aomdc_3darkalley,aomdc_3sewer|0|aom_dc3||0
+C|65|aomdc3_city|AoM DC3: City|aomdc_3city,aomdc_3city2,aomdc_3city3,aomdc_3city4,aomdc_3cityz|0|aom_dc3||0
+C|66|aomdc3_sick|AoM DC3: Sick|aomdc_3sick,aomdc_3sick2|0|aom_dc3||0
+C|67|aomdc3_garden|AoM DC3: Garden|aomdc_3sorgarden,aomdc_3sorgarden2|0|aom_dc3||0
+C|68|aomdc3_forest|AoM DC3: Forest|aomdc_3arforest,aomdc_3afterforest,aomdc_3angforest,aomdc_3forhouse,aomdc_3forest2,aomdc_3forest3|0|aom_dc3||0
+C|69|aomdc3_heaven|AoM DC3: Heaven|aomdc_3heaven1,aomdc_3heaven2,aomdc_3end|1|aom_dc3||1
 P|hl_ch1|anomalous_materials
 P|hl_ch10|questionable_ethics
 P|hl_ch11|surface_tension
@@ -288,6 +322,102 @@ T|th_ep3_05|th_ep3_06|-372 2512 -761
 T|th_ep3_06|th_ep3_07|1722 -6114 -596
 T|th_ep3_07|th_ep3_07|616 1208 400
 T|th_ep3_07|they53|2672 -272 240
+T|aom_intro|aom_nightmare|-2416 -128 221
+T|aom_nightmare|aom_hospital|-948 2304 -514
+T|aom_training|aom_intro|-356 -454 -73
+T|aom_garage|aom_backalley|2312 1378 -2728
+T|aom_hospital|aom_hospital2|1816 1108 -812
+T|aom_hospital2|aom_garage|1413 1130 -2468
+T|aom_backalley|aom_darkalley|2852 3900 -2618
+T|aom_darkalley|aom_city|-1150 -589 -3102
+T|aom_city|aom_city2|3832 -4344 -200
+T|aom_city|aom_city2|3960 -2136 -200
+T|aom_city|aom_city2|7096 -824 -200
+T|aom_city2|aom_city3|2120 -894 -3078
+T|aom_city3|aom_sick|-1002 927 -2783
+T|aom_sick|aom_sick2|364 410 -2778
+T|aom_sick2|aom_sick3|68 -193 -1782
+T|aom_sick3|aom_forest|1398 1770 -1628
+T|aom_forest|aom_forhouse|3591 54 -1832
+T|aom_forest2|aom_forest3|1769 -2556 -1946
+T|aom_forest3|aom_heaven1|3120 -1160 -1604
+T|aom_forhouse|aom_forest2|3479 -668 -1659
+T|aom_heaven1|aom_heaven2|-756 -276 -1396
+T|aom_heaven2|aom_end|2957 -3704 12
+T|aomdc_1intro|aomdc_1nightmare|-2416 -128 221
+T|aomdc_1nightmare|aomdc_1hospital|-948 2304 -514
+T|aomdc_1training|aomdc_1intro|956 -68 -1344
+T|aomdc_1garage|aomdc_1backalley|2312 1378 -2728
+T|aomdc_1hospital|aomdc_1hospital2|1182 712 -656
+T|aomdc_1hospital2|aomdc_1garage|1413 1130 -2468
+T|aomdc_1backalley|aomdc_1darkalley|2852 3900 -2618
+T|aomdc_1darkalley|aomdc_1sewer|700 3484 -2868
+T|aomdc_1sewer|aomdc_1city|-1150 -589 -3102
+T|aomdc_1city|aomdc_1city2|3960 -2136 -200
+T|aomdc_1city2|aomdc_1cityx|1364 -1122 -2798
+T|aomdc_1cityx|aomdc_1ridingcar|498 540 -2442
+T|aomdc_1carforest|aomdc_1afterforest|-1401 -488 -2117
+T|aomdc_1ridingcar|aomdc_1carforest|2992 -132 -1804
+T|aomdc_1afterforest|aomdc_1angforest|-3174 -2004 -1642
+T|aomdc_1angforest|aomdc_1forhouse|3591 54 -1832
+T|aomdc_1forest2|aomdc_1forest3|1769 -2556 -1946
+T|aomdc_1forest3|aomdc_1heaven1|3120 -1160 -1604
+T|aomdc_1forhouse|aomdc_1forest2|3479 -668 -1659
+T|aomdc_1heaven1|aomdc_1heaven2|-756 -276 -1396
+T|aomdc_1heaven1|aomdc_4mother|504 -1466 -1844
+T|aomdc_1heaven2|aomdc_1end|-1241 -3704 12
+T|aomdc_2intro|aomdc_2nightmare|-2416 -128 221
+T|aomdc_2nightmare|aomdc_2hospital|-948 2304 -514
+T|aomdc_2training|aomdc_2intro|956 -68 -1344
+T|aomdc_2garage|aomdc_2backalley|2312 1378 -2728
+T|aomdc_2hospital|aomdc_2hospital2|1182 712 -656
+T|aomdc_2hospital2|aomdc_2garage|1413 1130 -2468
+T|aomdc_2backalley|aomdc_2darkalley|2852 3900 -2618
+T|aomdc_2darkalley|aomdc_2sewer|700 3484 -2868
+T|aomdc_2sewer|aomdc_2city|-1150 -589 -3102
+T|aomdc_2city|aomdc_2city2|3704 -2136 -200
+T|aomdc_2city2|aomdc_2city3|2176 848 -3056
+T|aomdc_2city3|aomdc_2sick|-1002 927 -2783
+T|aomdc_2sick|aomdc_2sick2|364 410 -2778
+T|aomdc_2sick2|aomdc_2sorgarden|68 -193 -1782
+T|aomdc_2sorgarden|aomdc_2sorgarden2|-348 -818 -2
+T|aomdc_2sorgarden2|aomdc_2arforest|1398 1772 -1634
+T|aomdc_2afterforest|aomdc_2angforest|-3174 -2004 -1642
+T|aomdc_2angforest|aomdc_2forhouse|3591 54 -1832
+T|aomdc_2arforest|aomdc_2afterforest|-1394 -484 -2117
+T|aomdc_2forest2|aomdc_2forest3|1769 -2556 -1946
+T|aomdc_2forest3|aomdc_2heaven1|3120 -1160 -1604
+T|aomdc_2forhouse|aomdc_2forest2|3479 -668 -1659
+T|aomdc_2heaven1|aomdc_2heaven2|-756 -276 -1396
+T|aomdc_2heaven1|aomdc_4mother|504 -1466 -1844
+T|aomdc_2heaven2|aomdc_2end|-1241 -3704 12
+T|aomdc_3intro|aomdc_3nightmare|-2416 -128 221
+T|aomdc_3nightmare|aomdc_3hospital|-948 2304 -514
+T|aomdc_3training|aomdc_3intro|956 -68 -1344
+T|aomdc_3garage|aomdc_3backalley|2312 1378 -2728
+T|aomdc_3hospital|aomdc_3hospital2|1182 712 -656
+T|aomdc_3hospital2|aomdc_3garage|1413 1130 -2468
+T|aomdc_3backalley|aomdc_3darkalley|2852 3900 -2618
+T|aomdc_3darkalley|aomdc_3sewer|700 3484 -2868
+T|aomdc_3sewer|aomdc_3city|-1150 -589 -3102
+T|aomdc_3city|aomdc_3city2|3832 -1368 -200
+T|aomdc_3city2|aomdc_3city3|2176 848 -3056
+T|aomdc_3city3|aomdc_3city4|2181 805 -3032
+T|aomdc_3city4|aomdc_3cityz|1364 -1122 -2798
+T|aomdc_3cityz|aomdc_3sick|-138 2369 -2886
+T|aomdc_3sick|aomdc_3sick2|364 410 -2778
+T|aomdc_3sick2|aomdc_3sorgarden|68 -193 -1782
+T|aomdc_3sorgarden|aomdc_3sorgarden2|-348 -818 -2
+T|aomdc_3sorgarden2|aomdc_3arforest|1398 1772 -1634
+T|aomdc_3afterforest|aomdc_3angforest|-3174 -2004 -1642
+T|aomdc_3angforest|aomdc_3forhouse|3591 54 -1832
+T|aomdc_3arforest|aomdc_3afterforest|-1394 -484 -2117
+T|aomdc_3forest2|aomdc_3forest3|1769 -2556 -1946
+T|aomdc_3forest3|aomdc_3heaven1|3120 -1160 -1604
+T|aomdc_3forhouse|aomdc_3forest2|3479 -668 -1659
+T|aomdc_3heaven1|aomdc_3heaven2|-756 -276 -1396
+T|aomdc_3heaven1|aomdc_4mother|504 -1466 -1844
+T|aomdc_3heaven2|aomdc_3end|2957 -3704 12
 L|7720000|hl_c00|map_reached||Black Mesa Inbound: Reached
 L|7720001|hl_c01_a1|map_reached||Anomalous Materials: Part 1 Reached
 L|7720002|hl_c01_a2|map_reached||Anomalous Materials: Part 2 Reached
@@ -1178,6 +1308,209 @@ F|7720814|of5a2|-320 3168 64||hostile
 F|7720814|of6a2|-354 -1200 90||hostile
 F|7720814|of6a4b|-152 -1512 -592||hostile
 L|7720815|hl_c01_a1|microwave|microwavepopmm1_1|Anomalous Materials: Microwave (Part 1)|-2147 1197 -237
+L|7720816|aom_training|map_reached||AoM: Prologue: Part 1 Reached
+L|7720817|aom_intro|map_reached||AoM: Prologue: Part 2 Reached
+L|7720818|aom_nightmare|map_reached||AoM: Prologue: Part 3 Reached
+L|7720819|aom_hospital|map_reached||AoM: Hospital: Part 1 Reached
+L|7720820|aom_hospital2|map_reached||AoM: Hospital: Part 2 Reached
+L|7720821|aom_garage|map_reached||AoM: Hospital: Part 3 Reached
+L|7720822|aom_backalley|map_reached||AoM: Alleys: Part 1 Reached
+L|7720823|aom_darkalley|map_reached||AoM: Alleys: Part 2 Reached
+L|7720824|aom_city|map_reached||AoM: City: Part 1 Reached
+L|7720825|aom_city2|map_reached||AoM: City: Part 2 Reached
+L|7720826|aom_city3|map_reached||AoM: City: Part 3 Reached
+L|7720827|aom_sick|map_reached||AoM: Sick: Part 1 Reached
+L|7720828|aom_sick2|map_reached||AoM: Sick: Part 2 Reached
+L|7720829|aom_sick3|map_reached||AoM: Sick: Part 3 Reached
+L|7720830|aom_forest|map_reached||AoM: Forest: Part 1 Reached
+L|7720831|aom_forhouse|map_reached||AoM: Forest: Part 2 Reached
+L|7720832|aom_forest2|map_reached||AoM: Forest: Part 3 Reached
+L|7720833|aom_forest3|map_reached||AoM: Forest: Part 4 Reached
+L|7720834|aom_heaven1|map_reached||AoM: Heaven: Part 1 Reached
+L|7720835|aom_heaven2|map_reached||AoM: Heaven: Part 2 Reached
+L|7720836|aom_end|map_reached||AoM: Heaven: Part 3 Reached
+L|7720837|aomdc_1training|map_reached||AoM DC1: Prologue: Part 1 Reached
+L|7720838|aomdc_1intro|map_reached||AoM DC1: Prologue: Part 2 Reached
+L|7720839|aomdc_1nightmare|map_reached||AoM DC1: Prologue: Part 3 Reached
+L|7720840|aomdc_1hospital|map_reached||AoM DC1: Hospital: Part 1 Reached
+L|7720841|aomdc_1hospital2|map_reached||AoM DC1: Hospital: Part 2 Reached
+L|7720842|aomdc_1garage|map_reached||AoM DC1: Hospital: Part 3 Reached
+L|7720843|aomdc_1backalley|map_reached||AoM DC1: Alleys: Part 1 Reached
+L|7720844|aomdc_1darkalley|map_reached||AoM DC1: Alleys: Part 2 Reached
+L|7720845|aomdc_1sewer|map_reached||AoM DC1: Alleys: Part 3 Reached
+L|7720846|aomdc_1city|map_reached||AoM DC1: City: Part 1 Reached
+L|7720847|aomdc_1city2|map_reached||AoM DC1: City: Part 2 Reached
+L|7720848|aomdc_1cityx|map_reached||AoM DC1: City: Part 3 Reached
+L|7720849|aomdc_1ridingcar|map_reached||AoM DC1: Road: Part 1 Reached
+L|7720850|aomdc_1carforest|map_reached||AoM DC1: Road: Part 2 Reached
+L|7720851|aomdc_1afterforest|map_reached||AoM DC1: Forest: Part 1 Reached
+L|7720852|aomdc_1angforest|map_reached||AoM DC1: Forest: Part 2 Reached
+L|7720853|aomdc_1forhouse|map_reached||AoM DC1: Forest: Part 3 Reached
+L|7720854|aomdc_1forest2|map_reached||AoM DC1: Forest: Part 4 Reached
+L|7720855|aomdc_1forest3|map_reached||AoM DC1: Forest: Part 5 Reached
+L|7720856|aomdc_1heaven1|map_reached||AoM DC1: Heaven: Part 1 Reached
+L|7720857|aomdc_1heaven2|map_reached||AoM DC1: Heaven: Part 2 Reached
+L|7720858|aomdc_1end|map_reached||AoM DC1: Heaven: Part 3 Reached
+L|7720859|aomdc_2training|map_reached||AoM DC2: Prologue: Part 1 Reached
+L|7720860|aomdc_2intro|map_reached||AoM DC2: Prologue: Part 2 Reached
+L|7720861|aomdc_2nightmare|map_reached||AoM DC2: Prologue: Part 3 Reached
+L|7720862|aomdc_2hospital|map_reached||AoM DC2: Hospital: Part 1 Reached
+L|7720863|aomdc_2hospital2|map_reached||AoM DC2: Hospital: Part 2 Reached
+L|7720864|aomdc_2garage|map_reached||AoM DC2: Hospital: Part 3 Reached
+L|7720865|aomdc_2backalley|map_reached||AoM DC2: Alleys: Part 1 Reached
+L|7720866|aomdc_2darkalley|map_reached||AoM DC2: Alleys: Part 2 Reached
+L|7720867|aomdc_2sewer|map_reached||AoM DC2: Alleys: Part 3 Reached
+L|7720868|aomdc_2city|map_reached||AoM DC2: City: Part 1 Reached
+L|7720869|aomdc_2city2|map_reached||AoM DC2: City: Part 2 Reached
+L|7720870|aomdc_2city3|map_reached||AoM DC2: City: Part 3 Reached
+L|7720871|aomdc_2sick|map_reached||AoM DC2: Sick: Part 1 Reached
+L|7720872|aomdc_2sick2|map_reached||AoM DC2: Sick: Part 2 Reached
+L|7720873|aomdc_2sorgarden|map_reached||AoM DC2: Garden: Part 1 Reached
+L|7720874|aomdc_2sorgarden2|map_reached||AoM DC2: Garden: Part 2 Reached
+L|7720875|aomdc_2arforest|map_reached||AoM DC2: Forest: Part 1 Reached
+L|7720876|aomdc_2afterforest|map_reached||AoM DC2: Forest: Part 2 Reached
+L|7720877|aomdc_2angforest|map_reached||AoM DC2: Forest: Part 3 Reached
+L|7720878|aomdc_2forhouse|map_reached||AoM DC2: Forest: Part 4 Reached
+L|7720879|aomdc_2forest2|map_reached||AoM DC2: Forest: Part 5 Reached
+L|7720880|aomdc_2forest3|map_reached||AoM DC2: Forest: Part 6 Reached
+L|7720881|aomdc_2heaven1|map_reached||AoM DC2: Heaven: Part 1 Reached
+L|7720882|aomdc_2heaven2|map_reached||AoM DC2: Heaven: Part 2 Reached
+L|7720883|aomdc_2end|map_reached||AoM DC2: Heaven: Part 3 Reached
+L|7720884|aomdc_3training|map_reached||AoM DC3: Prologue: Part 1 Reached
+L|7720885|aomdc_3intro|map_reached||AoM DC3: Prologue: Part 2 Reached
+L|7720886|aomdc_3nightmare|map_reached||AoM DC3: Prologue: Part 3 Reached
+L|7720887|aomdc_3hospital|map_reached||AoM DC3: Hospital: Part 1 Reached
+L|7720888|aomdc_3hospital2|map_reached||AoM DC3: Hospital: Part 2 Reached
+L|7720889|aomdc_3garage|map_reached||AoM DC3: Hospital: Part 3 Reached
+L|7720890|aomdc_3backalley|map_reached||AoM DC3: Alleys: Part 1 Reached
+L|7720891|aomdc_3darkalley|map_reached||AoM DC3: Alleys: Part 2 Reached
+L|7720892|aomdc_3sewer|map_reached||AoM DC3: Alleys: Part 3 Reached
+L|7720893|aomdc_3city|map_reached||AoM DC3: City: Part 1 Reached
+L|7720894|aomdc_3city2|map_reached||AoM DC3: City: Part 2 Reached
+L|7720895|aomdc_3city3|map_reached||AoM DC3: City: Part 3 Reached
+L|7720896|aomdc_3city4|map_reached||AoM DC3: City: Part 4 Reached
+L|7720897|aomdc_3cityz|map_reached||AoM DC3: City: Part 5 Reached
+L|7720898|aomdc_3sick|map_reached||AoM DC3: Sick: Part 1 Reached
+L|7720899|aomdc_3sick2|map_reached||AoM DC3: Sick: Part 2 Reached
+L|7720900|aomdc_3sorgarden|map_reached||AoM DC3: Garden: Part 1 Reached
+L|7720901|aomdc_3sorgarden2|map_reached||AoM DC3: Garden: Part 2 Reached
+L|7720902|aomdc_3arforest|map_reached||AoM DC3: Forest: Part 1 Reached
+L|7720903|aomdc_3afterforest|map_reached||AoM DC3: Forest: Part 2 Reached
+L|7720904|aomdc_3angforest|map_reached||AoM DC3: Forest: Part 3 Reached
+L|7720905|aomdc_3forhouse|map_reached||AoM DC3: Forest: Part 4 Reached
+L|7720906|aomdc_3forest2|map_reached||AoM DC3: Forest: Part 5 Reached
+L|7720907|aomdc_3forest3|map_reached||AoM DC3: Forest: Part 6 Reached
+L|7720908|aomdc_3heaven1|map_reached||AoM DC3: Heaven: Part 1 Reached
+L|7720909|aomdc_3heaven2|map_reached||AoM DC3: Heaven: Part 2 Reached
+L|7720910|aomdc_3end|map_reached||AoM DC3: Heaven: Part 3 Reached
+L|7720911|aom_forest2|weapon_pickup|weapon_handgrenade|Afraid of Monsters: First Hand Grenade|-1210 1933 -1943
+F|7720911|aom_forest2|-1210 1933 -1943|
+L|7720912|aom_training|weapon_pickup|weapon_clknife|Afraid of Monsters: First AoM Knife|-807 -296 41
+F|7720912|aom_training|-807 -296 41|
+F|7720912|aom_hospital|1487 44 -576|
+L|7720913|aom_training|weapon_pickup|weapon_clberetta|Afraid of Monsters: First AoM Beretta|-304 -566 72
+F|7720913|aom_training|-304 -566 72|
+F|7720913|aom_hospital|1592 -276 -545|
+L|7720914|aom_hospital2|weapon_pickup|weapon_clshotgun|Afraid of Monsters: First AoM Shotgun|1508 877 -1192
+F|7720914|aom_hospital2|1508 877 -1192|
+L|7720915|aom_backalley|weapon_pickup|weapon_cldeagle|Afraid of Monsters: First AoM Desert Eagle|2993 1975 -3064
+F|7720915|aom_backalley|2993 1975 -3064|
+L|7720916|aom_training|weapon_pickup|weapon_clak47|Afraid of Monsters: First AoM AK-47|-1613 -252 336
+F|7720916|aom_training|-1613 -252 336|
+F|7720916|aom_city3|2562 1245 -2631|
+L|7720917|aomdc_1training|weapon_pickup|weapon_dcknife|AoM Director's Cut (Ending 1): First AoM DC Knife|64 240 -112
+F|7720917|aomdc_1training|64 240 -112|
+F|7720917|aomdc_1hospital|1207 124 -576|
+L|7720918|aomdc_1sewer|weapon_pickup|weapon_dchammer|AoM Director's Cut (Ending 1): First AoM DC Hammer|1377 2075 -3339
+F|7720918|aomdc_1sewer|1377 2075 -3339|
+L|7720919|aomdc_1afterforest|weapon_pickup|weapon_dcaxe|AoM Director's Cut (Ending 1): First AoM DC Axe|-2125 -2039 -1253
+F|7720919|aomdc_1afterforest|-2125 -2039 -1253|
+L|7720920|aomdc_1hospital|weapon_pickup|weapon_dcp228|AoM Director's Cut (Ending 1): First AoM DC P228|967 600 -393
+F|7720920|aomdc_1hospital|967 600 -393|
+L|7720921|aomdc_1training|weapon_pickup|weapon_dcberetta|AoM Director's Cut (Ending 1): First AoM DC Beretta|1712 -48 -1156
+F|7720921|aomdc_1training|1712 -48 -1156|
+L|7720922|aomdc_1hospital2|weapon_pickup|weapon_dcshotgun|AoM Director's Cut (Ending 1): First AoM DC Shotgun|1508 869 -1192
+F|7720922|aomdc_1hospital2|1508 869 -1192|
+L|7720923|aomdc_1backalley|weapon_pickup|weapon_dcdeagle|AoM Director's Cut (Ending 1): First AoM DC Desert Eagle|2993 1975 -3064
+F|7720923|aomdc_1backalley|2993 1975 -3064|
+L|7720924|aomdc_1forhouse|weapon_pickup|weapon_dcrevolver|AoM Director's Cut (Ending 1): First AoM DC Revolver|2385 -1537 -1556
+F|7720924|aomdc_1forhouse|2385 -1537 -1556|
+L|7720925|aomdc_1cityx|weapon_pickup|weapon_dcmp5k|AoM Director's Cut (Ending 1): First AoM DC MP5K|-1525 -104 -2406
+F|7720925|aomdc_1cityx|-1525 -104 -2406|
+L|7720926|aomdc_1sewer|weapon_pickup|weapon_dcuzi|AoM Director's Cut (Ending 1): First AoM DC Uzi|771 2973 -2601
+F|7720926|aomdc_1sewer|771 2973 -2601|
+L|7720927|aomdc_2training|weapon_pickup|weapon_dcknife|AoM Director's Cut (Ending 2): First AoM DC Knife|64 240 -112
+F|7720927|aomdc_2training|64 240 -112|
+F|7720927|aomdc_2hospital|1207 124 -576|
+L|7720928|aomdc_2sewer|weapon_pickup|weapon_dchammer|AoM Director's Cut (Ending 2): First AoM DC Hammer|1377 2075 -3339
+F|7720928|aomdc_2sewer|1377 2075 -3339|
+L|7720929|aomdc_2afterforest|weapon_pickup|weapon_dcaxe|AoM Director's Cut (Ending 2): First AoM DC Axe|-2125 -2039 -1253
+F|7720929|aomdc_2afterforest|-2125 -2039 -1253|
+L|7720930|aomdc_2hospital|weapon_pickup|weapon_dcp228|AoM Director's Cut (Ending 2): First AoM DC P228|967 600 -393
+F|7720930|aomdc_2hospital|967 600 -393|
+L|7720931|aomdc_2training|weapon_pickup|weapon_dcberetta|AoM Director's Cut (Ending 2): First AoM DC Beretta|1712 -48 -1156
+F|7720931|aomdc_2training|1712 -48 -1156|
+L|7720932|aomdc_2hospital2|weapon_pickup|weapon_dcshotgun|AoM Director's Cut (Ending 2): First AoM DC Shotgun|1508 869 -1192
+F|7720932|aomdc_2hospital2|1508 869 -1192|
+L|7720933|aomdc_2backalley|weapon_pickup|weapon_dcdeagle|AoM Director's Cut (Ending 2): First AoM DC Desert Eagle|2993 1975 -3064
+F|7720933|aomdc_2backalley|2993 1975 -3064|
+L|7720934|aomdc_2forhouse|weapon_pickup|weapon_dcrevolver|AoM Director's Cut (Ending 2): First AoM DC Revolver|2385 -1537 -1556
+F|7720934|aomdc_2forhouse|2385 -1537 -1556|
+L|7720935|aomdc_2city3|weapon_pickup|weapon_dcmp5k|AoM Director's Cut (Ending 2): First AoM DC MP5K|2567 1260 -2625
+F|7720935|aomdc_2city3|2567 1260 -2625|
+L|7720936|aomdc_2sewer|weapon_pickup|weapon_dcuzi|AoM Director's Cut (Ending 2): First AoM DC Uzi|771 2973 -2601
+F|7720936|aomdc_2sewer|771 2973 -2601|
+L|7720937|aomdc_3training|weapon_pickup|weapon_dcknife|AoM Director's Cut (Ending 3): First AoM DC Knife|64 240 -112
+F|7720937|aomdc_3training|64 240 -112|
+F|7720937|aomdc_3hospital|1207 124 -576|
+L|7720938|aomdc_3sewer|weapon_pickup|weapon_dchammer|AoM Director's Cut (Ending 3): First AoM DC Hammer|1377 2075 -3339
+F|7720938|aomdc_3sewer|1377 2075 -3339|
+L|7720939|aomdc_3afterforest|weapon_pickup|weapon_dcaxe|AoM Director's Cut (Ending 3): First AoM DC Axe|-2125 -2039 -1253
+F|7720939|aomdc_3afterforest|-2125 -2039 -1253|
+L|7720940|aomdc_3hospital|weapon_pickup|weapon_dcp228|AoM Director's Cut (Ending 3): First AoM DC P228|967 600 -393
+F|7720940|aomdc_3hospital|967 600 -393|
+L|7720941|aomdc_3training|weapon_pickup|weapon_dcberetta|AoM Director's Cut (Ending 3): First AoM DC Beretta|1712 -48 -1156
+F|7720941|aomdc_3training|1712 -48 -1156|
+L|7720942|aomdc_3hospital2|weapon_pickup|weapon_dcshotgun|AoM Director's Cut (Ending 3): First AoM DC Shotgun|1508 869 -1192
+F|7720942|aomdc_3hospital2|1508 869 -1192|
+L|7720943|aomdc_3backalley|weapon_pickup|weapon_dcdeagle|AoM Director's Cut (Ending 3): First AoM DC Desert Eagle|2993 1975 -3064
+F|7720943|aomdc_3backalley|2993 1975 -3064|
+L|7720944|aomdc_3forhouse|weapon_pickup|weapon_dcrevolver|AoM Director's Cut (Ending 3): First AoM DC Revolver|2385 -1537 -1556
+F|7720944|aomdc_3forhouse|2385 -1537 -1556|
+L|7720945|aomdc_3city3|weapon_pickup|weapon_dcmp5k|AoM Director's Cut (Ending 3): First AoM DC MP5K|2567 1260 -2625
+F|7720945|aomdc_3city3|2567 1260 -2625|
+L|7720946|aomdc_3sewer|weapon_pickup|weapon_dcuzi|AoM Director's Cut (Ending 3): First AoM DC Uzi|771 2973 -2601
+F|7720946|aomdc_3sewer|771 2973 -2601|
+L|7720947|aom_nightmare|chapter_complete|aomc_prologue|AoM: Prologue: Complete
+L|7720948|aom_garage|chapter_complete|aomc_hospital|AoM: Hospital: Complete
+L|7720949|aom_darkalley|chapter_complete|aomc_alleys|AoM: Alleys: Complete
+L|7720950|aom_city3|chapter_complete|aomc_city|AoM: City: Complete
+L|7720951|aom_sick3|chapter_complete|aomc_sick|AoM: Sick: Complete
+L|7720952|aom_forest3|chapter_complete|aomc_forest|AoM: Forest: Complete
+L|7720953|aom_end|chapter_complete|aomc_heaven|AoM: Heaven: Complete
+L|7720954|aomdc_1nightmare|chapter_complete|aomdc1_prologue|AoM DC1: Prologue: Complete
+L|7720955|aomdc_1garage|chapter_complete|aomdc1_hospital|AoM DC1: Hospital: Complete
+L|7720956|aomdc_1sewer|chapter_complete|aomdc1_alleys|AoM DC1: Alleys: Complete
+L|7720957|aomdc_1cityx|chapter_complete|aomdc1_city|AoM DC1: City: Complete
+L|7720958|aomdc_1carforest|chapter_complete|aomdc1_road|AoM DC1: Road: Complete
+L|7720959|aomdc_1forest3|chapter_complete|aomdc1_forest|AoM DC1: Forest: Complete
+L|7720960|aomdc_1end|chapter_complete|aomdc1_heaven|AoM DC1: Heaven: Complete
+L|7720961|aomdc_2nightmare|chapter_complete|aomdc2_prologue|AoM DC2: Prologue: Complete
+L|7720962|aomdc_2garage|chapter_complete|aomdc2_hospital|AoM DC2: Hospital: Complete
+L|7720963|aomdc_2sewer|chapter_complete|aomdc2_alleys|AoM DC2: Alleys: Complete
+L|7720964|aomdc_2city3|chapter_complete|aomdc2_city|AoM DC2: City: Complete
+L|7720965|aomdc_2sick2|chapter_complete|aomdc2_sick|AoM DC2: Sick: Complete
+L|7720966|aomdc_2sorgarden2|chapter_complete|aomdc2_garden|AoM DC2: Garden: Complete
+L|7720967|aomdc_2forest3|chapter_complete|aomdc2_forest|AoM DC2: Forest: Complete
+L|7720968|aomdc_2end|chapter_complete|aomdc2_heaven|AoM DC2: Heaven: Complete
+L|7720969|aomdc_3nightmare|chapter_complete|aomdc3_prologue|AoM DC3: Prologue: Complete
+L|7720970|aomdc_3garage|chapter_complete|aomdc3_hospital|AoM DC3: Hospital: Complete
+L|7720971|aomdc_3sewer|chapter_complete|aomdc3_alleys|AoM DC3: Alleys: Complete
+L|7720972|aomdc_3cityz|chapter_complete|aomdc3_city|AoM DC3: City: Complete
+L|7720973|aomdc_3sick2|chapter_complete|aomdc3_sick|AoM DC3: Sick: Complete
+L|7720974|aomdc_3sorgarden2|chapter_complete|aomdc3_garden|AoM DC3: Garden: Complete
+L|7720975|aomdc_3forest3|chapter_complete|aomdc3_forest|AoM DC3: Forest: Complete
+L|7720976|aomdc_3end|chapter_complete|aomdc3_heaven|AoM DC3: Heaven: Complete
 X|suspension|Suspension|suspension|jugger|start_events|end_script
 Y|suspension|easy|Easy|50|vote_button4|win_red_tickets
 Y|suspension|medium|Medium|25|vote_button3|win_blue_tickets
@@ -1234,9 +1567,26 @@ K|item_suit|HEV Suit
 K|weapon_357|.357 Magnum
 K|weapon_9mmAR|MP5
 K|weapon_9mmhandgun|Glock
+K|weapon_clak47|AoM AK-47
+K|weapon_clberetta|AoM Beretta
+K|weapon_cldeagle|AoM Desert Eagle
+K|weapon_clknife|AoM Knife
+K|weapon_clshotgun|AoM Shotgun
 K|weapon_colt1911|Colt 1911
 K|weapon_crossbow|Crossbow
 K|weapon_crowbar|Crowbar
+K|weapon_dcaxe|AoM DC Axe
+K|weapon_dcberetta|AoM DC Beretta
+K|weapon_dcdeagle|AoM DC Desert Eagle
+K|weapon_dcglock|AoM DC Glock
+K|weapon_dchammer|AoM DC Hammer
+K|weapon_dcknife|AoM DC Knife
+K|weapon_dcl85a1|AoM DC L85A1
+K|weapon_dcmp5k|AoM DC MP5K
+K|weapon_dcp228|AoM DC P228
+K|weapon_dcrevolver|AoM DC Revolver
+K|weapon_dcshotgun|AoM DC Shotgun
+K|weapon_dcuzi|AoM DC Uzi
 K|weapon_displacer|Displacer Cannon
 K|weapon_eagle|Desert Eagle
 K|weapon_egon|Gluon Gun
@@ -1268,7 +1618,24 @@ K|weapon_tripmine|Tripmine
 K|weapon_minigun|Minigun
 S|weapon_crowbar
 S|weapon_medkit
+R|weapon_clak47|aom_classic
+R|weapon_clberetta|aom_classic
+R|weapon_cldeagle|aom_classic
+R|weapon_clknife|aom_classic
+R|weapon_clshotgun|aom_classic
 R|weapon_colt1911|they_hunger
+R|weapon_dcaxe|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcberetta|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcdeagle|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcglock|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dchammer|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcknife|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcl85a1|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcmp5k|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcp228|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcrevolver|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcshotgun|aom_dc1,aom_dc2,aom_dc3
+R|weapon_dcuzi|aom_dc1,aom_dc2,aom_dc3
 R|weapon_greasegun|they_hunger
 R|weapon_m14|they_hunger
 R|weapon_m16a1|they_hunger

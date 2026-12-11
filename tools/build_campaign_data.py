@@ -58,6 +58,7 @@ from campaign_layout import (
     STARTING_WEAPONS,
     WEAPON_CAMPAIGN,
     WEAPON_CARRIERS,
+    WEAPON_DECLARERS,
     WEAPON_ITEMS,
     CHAPTER_GATES,
 )
@@ -354,7 +355,14 @@ def holds_weapon(entity: dict[str, str], wanted: set[str]) -> bool:
     Crush Depth hands over the displacer from a `monstermaker`, which leaves no
     `weapon_displacer` in the map until it fires. No map places a shock roach at
     all: shock troopers carry them.
+
+    Afraid of Monsters marks its survival-mode spares with a globalname and
+    deletes them when survival is off, which the plugin always makes it. Its
+    random spawns are a `weaponmaker` and count for nothing here: no one visit
+    is sure to hold one.
     """
+    if entity.get("globalname") == "survival_weapons":
+        return False
     return spawned_classname(entity) in wanted or carried_by_hostile(entity, wanted)
 
 
@@ -464,7 +472,18 @@ def map_exits(
     return sorted(exits)
 
 
-def build(maps_dir: Path, registry: IdRegistry) -> dict:
+def find_map(maps_dirs: list[Path], map_name: str) -> Path:
+    """The first folder holding this map. Campaigns a player installs
+    themselves usually sit in `svencoop_addon/maps`, apart from the stock ones."""
+    for maps_dir in maps_dirs:
+        bsp = maps_dir / f"{map_name}.bsp"
+        if bsp.exists():
+            return bsp
+    searched = ", ".join(str(d) for d in maps_dirs)
+    raise SystemExit(f"missing map: {map_name}.bsp (looked in {searched})")
+
+
+def build(maps_dirs: list[Path], registry: IdRegistry) -> dict:
     # `index` stays global across every campaign, because it is what `!warp <n>`
     # takes in game and a number has to mean one mission whichever campaigns a
     # seed contains. Half-Life is first, so its numbering is unchanged.
@@ -485,9 +504,7 @@ def build(maps_dir: Path, registry: IdRegistry) -> dict:
     centres: dict[str, dict[str, tuple[float, float, float]]] = {}
     for chapter in chapters:
         for map_name in chapter["maps"]:
-            bsp = maps_dir / f"{map_name}.bsp"
-            if not bsp.exists():
-                raise SystemExit(f"missing map: {bsp}")
+            bsp = find_map(maps_dirs, map_name)
             entities[map_name] = load_map(bsp)
             centres[map_name] = brush_model_centres(bsp)
 
@@ -784,6 +801,10 @@ def build(maps_dir: Path, registry: IdRegistry) -> dict:
                 # `!warp of 3`, and the item that is armour on its maps.
                 "short": campaign.short,
                 "armour_item": campaign.armour_item,
+                # Only where several campaigns share one include toggle.
+                **({"variant": {"option": campaign.variant[0],
+                                "value": campaign.variant[1]}}
+                   if campaign.variant else {}),
                 # Portal console targetname -> the mission its button enters.
                 # A table rather than a rule, because the hub numbers its
                 # consoles differently in every campaign.
@@ -872,7 +893,7 @@ def build_items(
             classnames=classnames,
             campaign=WEAPON_CAMPAIGN[name],
             campaigns=campaigns_holding(chapters, entities, classnames)
-            or [WEAPON_CAMPAIGN[name]],
+            or WEAPON_DECLARERS[name],
         )
 
     # Equipment belongs to the campaigns that armour or light with it, which is
@@ -1188,7 +1209,9 @@ def main(argv: list[str] | None = None) -> int:
         "--maps",
         type=Path,
         required=True,
-        help="path to the svencoop/maps directory",
+        nargs="+",
+        help="the svencoop/maps directory, then any others to search, such as"
+             " svencoop_addon/maps for Afraid of Monsters",
     )
     parser.add_argument("--out", type=Path, default=DATA_DIR, help="the data directory")
     parser.add_argument("--ids", type=Path, default=IDS_PATH)
@@ -1203,7 +1226,9 @@ def main(argv: list[str] | None = None) -> int:
     # and folded into the one data version, which has to cover everything a seed
     # can contain or the plugin would accept data the client disagrees with.
     arcade = {
-        f"{CAMPAIGN_SUBDIR}/{sus.KEY}.json": build_suspension(args.maps, registry)
+        f"{CAMPAIGN_SUBDIR}/{sus.KEY}.json": build_suspension(
+            find_map(args.maps, sus.MAP).parent, registry
+        )
     }
     data["data_version"] = registry.fingerprint(
         live_ids(data["locations"], data["items"])

@@ -1,0 +1,909 @@
+{
+ "kind": "campaign",
+ "campaign": {
+  "key": "aom_classic",
+  "name": "Afraid of Monsters",
+  "option": "include_aom_classic",
+  "missions_option": "aom_classic_missions_required",
+  "goal_chapter": "aomc_heaven",
+  "goal_requires": "",
+  "intro_chapter": "aomc_prologue",
+  "chapters": [
+   "aomc_prologue",
+   "aomc_hospital",
+   "aomc_alleys",
+   "aomc_city",
+   "aomc_sick",
+   "aomc_forest",
+   "aomc_heaven"
+  ],
+  "melee": {
+   "Crowbar": [
+    "weapon_crowbar"
+   ],
+   "AoM Knife": [
+    "weapon_clknife"
+   ]
+  },
+  "short": "aom",
+  "armour_item": "HEV Suit",
+  "consoles": {}
+ },
+ "chapters": [
+  {
+   "key": "aomc_prologue",
+   "name": "AoM: Prologue",
+   "maps": [
+    "aom_training",
+    "aom_intro",
+    "aom_nightmare"
+   ],
+   "index": 40,
+   "campaign": "aom_classic",
+   "is_goal": false,
+   "gates": {},
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aom_training": [
+     [
+      "aom_intro",
+      -356,
+      -454,
+      -73
+     ]
+    ],
+    "aom_intro": [
+     [
+      "aom_nightmare",
+      -2416,
+      -128,
+      221
+     ]
+    ],
+    "aom_nightmare": [
+     [
+      "aom_hospital",
+      -948,
+      2304,
+      -514
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomc_hospital",
+   "name": "AoM: Hospital",
+   "maps": [
+    "aom_hospital",
+    "aom_hospital2",
+    "aom_garage"
+   ],
+   "index": 41,
+   "campaign": "aom_classic",
+   "is_goal": false,
+   "gates": {},
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aom_hospital": [
+     [
+      "aom_hospital2",
+      1816,
+      1108,
+      -812
+     ]
+    ],
+    "aom_hospital2": [
+     [
+      "aom_garage",
+      1413,
+      1130,
+      -2468
+     ]
+    ],
+    "aom_garage": [
+     [
+      "aom_backalley",
+      2312,
+      1378,
+      -2728
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomc_alleys",
+   "name": "AoM: Alleys",
+   "maps": [
+    "aom_backalley",
+    "aom_darkalley"
+   ],
+   "index": 42,
+   "campaign": "aom_classic",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_classic"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aom_backalley": [
+     [
+      "aom_darkalley",
+      2852,
+      3900,
+      -2618
+     ]
+    ],
+    "aom_darkalley": [
+     [
+      "aom_city",
+      -1150,
+      -589,
+      -3102
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomc_city",
+   "name": "AoM: City",
+   "maps": [
+    "aom_city",
+    "aom_city2",
+    "aom_city3"
+   ],
+   "index": 43,
+   "campaign": "aom_classic",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_classic"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aom_city": [
+     [
+      "aom_city2",
+      3832,
+      -4344,
+      -200
+     ],
+     [
+      "aom_city2",
+      3960,
+      -2136,
+      -200
+     ],
+     [
+      "aom_city2",
+      7096,
+      -824,
+      -200
+     ]
+    ],
+    "aom_city2": [
+     [
+      "aom_city3",
+      2120,
+      -894,
+      -3078
+     ]
+    ],
+    "aom_city3": [
+     [
+      "aom_sick",
+      -1002,
+      927,
+      -2783
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomc_sick",
+   "name": "AoM: Sick",
+   "maps": [
+    "aom_sick",
+    "aom_sick2",
+    "aom_sick3"
+   ],
+   "index": 44,
+   "campaign": "aom_classic",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_classic"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aom_sick": [
+     [
+      "aom_sick2",
+      364,
+      410,
+      -2778
+     ]
+    ],
+    "aom_sick2": [
+     [
+      "aom_sick3",
+      68,
+      -193,
+      -1782
+     ]
+    ],
+    "aom_sick3": [
+     [
+      "aom_forest",
+      1398,
+      1770,
+      -1628
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomc_forest",
+   "name": "AoM: Forest",
+   "maps": [
+    "aom_forest",
+    "aom_forhouse",
+    "aom_forest2",
+    "aom_forest3"
+   ],
+   "index": 45,
+   "campaign": "aom_classic",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_classic"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aom_forest": [
+     [
+      "aom_forhouse",
+      3591,
+      54,
+      -1832
+     ]
+    ],
+    "aom_forhouse": [
+     [
+      "aom_forest2",
+      3479,
+      -668,
+      -1659
+     ]
+    ],
+    "aom_forest2": [
+     [
+      "aom_forest3",
+      1769,
+      -2556,
+      -1946
+     ]
+    ],
+    "aom_forest3": [
+     [
+      "aom_heaven1",
+      3120,
+      -1160,
+      -1604
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomc_heaven",
+   "name": "AoM: Heaven",
+   "maps": [
+    "aom_heaven1",
+    "aom_heaven2",
+    "aom_end"
+   ],
+   "index": 46,
+   "campaign": "aom_classic",
+   "is_goal": true,
+   "gates": {
+    "strict": [
+     "ranged_aom_classic"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": true,
+   "exits": {
+    "aom_heaven1": [
+     [
+      "aom_heaven2",
+      -756,
+      -276,
+      -1396
+     ]
+    ],
+    "aom_heaven2": [
+     [
+      "aom_end",
+      2957,
+      -3704,
+      12
+     ]
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": 7710103,
+   "name": "AoM: Prologue Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomc_prologue",
+   "campaign": "aom_classic"
+  },
+  {
+   "id": 7710104,
+   "name": "AoM: Hospital Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomc_hospital",
+   "campaign": "aom_classic"
+  },
+  {
+   "id": 7710105,
+   "name": "AoM: Alleys Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomc_alleys",
+   "campaign": "aom_classic"
+  },
+  {
+   "id": 7710106,
+   "name": "AoM: City Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomc_city",
+   "campaign": "aom_classic"
+  },
+  {
+   "id": 7710107,
+   "name": "AoM: Sick Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomc_sick",
+   "campaign": "aom_classic"
+  },
+  {
+   "id": 7710108,
+   "name": "AoM: Forest Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomc_forest",
+   "campaign": "aom_classic"
+  }
+ ],
+ "locations": [
+  {
+   "id": 7720816,
+   "name": "AoM: Prologue: Part 1 Reached",
+   "chapter": "aomc_prologue",
+   "map": "aom_training",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_training"
+   }
+  },
+  {
+   "id": 7720817,
+   "name": "AoM: Prologue: Part 2 Reached",
+   "chapter": "aomc_prologue",
+   "map": "aom_intro",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_intro"
+   }
+  },
+  {
+   "id": 7720818,
+   "name": "AoM: Prologue: Part 3 Reached",
+   "chapter": "aomc_prologue",
+   "map": "aom_nightmare",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_nightmare"
+   }
+  },
+  {
+   "id": 7720819,
+   "name": "AoM: Hospital: Part 1 Reached",
+   "chapter": "aomc_hospital",
+   "map": "aom_hospital",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_hospital"
+   }
+  },
+  {
+   "id": 7720820,
+   "name": "AoM: Hospital: Part 2 Reached",
+   "chapter": "aomc_hospital",
+   "map": "aom_hospital2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_hospital2"
+   }
+  },
+  {
+   "id": 7720821,
+   "name": "AoM: Hospital: Part 3 Reached",
+   "chapter": "aomc_hospital",
+   "map": "aom_garage",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_garage"
+   }
+  },
+  {
+   "id": 7720822,
+   "name": "AoM: Alleys: Part 1 Reached",
+   "chapter": "aomc_alleys",
+   "map": "aom_backalley",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_backalley"
+   }
+  },
+  {
+   "id": 7720823,
+   "name": "AoM: Alleys: Part 2 Reached",
+   "chapter": "aomc_alleys",
+   "map": "aom_darkalley",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_darkalley"
+   }
+  },
+  {
+   "id": 7720824,
+   "name": "AoM: City: Part 1 Reached",
+   "chapter": "aomc_city",
+   "map": "aom_city",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_city"
+   }
+  },
+  {
+   "id": 7720825,
+   "name": "AoM: City: Part 2 Reached",
+   "chapter": "aomc_city",
+   "map": "aom_city2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_city2"
+   }
+  },
+  {
+   "id": 7720826,
+   "name": "AoM: City: Part 3 Reached",
+   "chapter": "aomc_city",
+   "map": "aom_city3",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_city3"
+   }
+  },
+  {
+   "id": 7720827,
+   "name": "AoM: Sick: Part 1 Reached",
+   "chapter": "aomc_sick",
+   "map": "aom_sick",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_sick"
+   }
+  },
+  {
+   "id": 7720828,
+   "name": "AoM: Sick: Part 2 Reached",
+   "chapter": "aomc_sick",
+   "map": "aom_sick2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_sick2"
+   }
+  },
+  {
+   "id": 7720829,
+   "name": "AoM: Sick: Part 3 Reached",
+   "chapter": "aomc_sick",
+   "map": "aom_sick3",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_sick3"
+   }
+  },
+  {
+   "id": 7720830,
+   "name": "AoM: Forest: Part 1 Reached",
+   "chapter": "aomc_forest",
+   "map": "aom_forest",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_forest"
+   }
+  },
+  {
+   "id": 7720831,
+   "name": "AoM: Forest: Part 2 Reached",
+   "chapter": "aomc_forest",
+   "map": "aom_forhouse",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_forhouse"
+   }
+  },
+  {
+   "id": 7720832,
+   "name": "AoM: Forest: Part 3 Reached",
+   "chapter": "aomc_forest",
+   "map": "aom_forest2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_forest2"
+   }
+  },
+  {
+   "id": 7720833,
+   "name": "AoM: Forest: Part 4 Reached",
+   "chapter": "aomc_forest",
+   "map": "aom_forest3",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_forest3"
+   }
+  },
+  {
+   "id": 7720834,
+   "name": "AoM: Heaven: Part 1 Reached",
+   "chapter": "aomc_heaven",
+   "map": "aom_heaven1",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_heaven1"
+   }
+  },
+  {
+   "id": 7720835,
+   "name": "AoM: Heaven: Part 2 Reached",
+   "chapter": "aomc_heaven",
+   "map": "aom_heaven2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_heaven2"
+   }
+  },
+  {
+   "id": 7720836,
+   "name": "AoM: Heaven: Part 3 Reached",
+   "chapter": "aomc_heaven",
+   "map": "aom_end",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aom_end"
+   }
+  },
+  {
+   "id": 7720911,
+   "name": "Afraid of Monsters: First Hand Grenade",
+   "chapter": "aomc_forest",
+   "map": "aom_forest2",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aom_forest2",
+    "classnames": [
+     "weapon_handgrenade"
+    ]
+   },
+   "position": [
+    -1210,
+    1933,
+    -1943
+   ],
+   "sources": [
+    {
+     "chapter": "aomc_forest",
+     "map": "aom_forest2",
+     "position": [
+      -1210,
+      1933,
+      -1943
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720912,
+   "name": "Afraid of Monsters: First AoM Knife",
+   "chapter": "aomc_prologue",
+   "map": "aom_training",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aom_training",
+    "classnames": [
+     "weapon_clknife"
+    ]
+   },
+   "position": [
+    -807,
+    -296,
+    41
+   ],
+   "sources": [
+    {
+     "chapter": "aomc_prologue",
+     "map": "aom_training",
+     "position": [
+      -807,
+      -296,
+      41
+     ]
+    },
+    {
+     "chapter": "aomc_hospital",
+     "map": "aom_hospital",
+     "position": [
+      1487,
+      44,
+      -576
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720913,
+   "name": "Afraid of Monsters: First AoM Beretta",
+   "chapter": "aomc_prologue",
+   "map": "aom_training",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aom_training",
+    "classnames": [
+     "weapon_clberetta"
+    ]
+   },
+   "position": [
+    -304,
+    -566,
+    72
+   ],
+   "sources": [
+    {
+     "chapter": "aomc_prologue",
+     "map": "aom_training",
+     "position": [
+      -304,
+      -566,
+      72
+     ]
+    },
+    {
+     "chapter": "aomc_hospital",
+     "map": "aom_hospital",
+     "position": [
+      1592,
+      -276,
+      -545
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720914,
+   "name": "Afraid of Monsters: First AoM Shotgun",
+   "chapter": "aomc_hospital",
+   "map": "aom_hospital2",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aom_hospital2",
+    "classnames": [
+     "weapon_clshotgun"
+    ]
+   },
+   "position": [
+    1508,
+    877,
+    -1192
+   ],
+   "sources": [
+    {
+     "chapter": "aomc_hospital",
+     "map": "aom_hospital2",
+     "position": [
+      1508,
+      877,
+      -1192
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720915,
+   "name": "Afraid of Monsters: First AoM Desert Eagle",
+   "chapter": "aomc_alleys",
+   "map": "aom_backalley",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aom_backalley",
+    "classnames": [
+     "weapon_cldeagle"
+    ]
+   },
+   "position": [
+    2993,
+    1975,
+    -3064
+   ],
+   "sources": [
+    {
+     "chapter": "aomc_alleys",
+     "map": "aom_backalley",
+     "position": [
+      2993,
+      1975,
+      -3064
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720916,
+   "name": "Afraid of Monsters: First AoM AK-47",
+   "chapter": "aomc_prologue",
+   "map": "aom_training",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aom_training",
+    "classnames": [
+     "weapon_clak47"
+    ]
+   },
+   "position": [
+    -1613,
+    -252,
+    336
+   ],
+   "sources": [
+    {
+     "chapter": "aomc_prologue",
+     "map": "aom_training",
+     "position": [
+      -1613,
+      -252,
+      336
+     ]
+    },
+    {
+     "chapter": "aomc_city",
+     "map": "aom_city3",
+     "position": [
+      2562,
+      1245,
+      -2631
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720947,
+   "name": "AoM: Prologue: Complete",
+   "chapter": "aomc_prologue",
+   "map": "aom_nightmare",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_prologue",
+    "map": "aom_nightmare"
+   }
+  },
+  {
+   "id": 7720948,
+   "name": "AoM: Hospital: Complete",
+   "chapter": "aomc_hospital",
+   "map": "aom_garage",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_hospital",
+    "map": "aom_garage"
+   }
+  },
+  {
+   "id": 7720949,
+   "name": "AoM: Alleys: Complete",
+   "chapter": "aomc_alleys",
+   "map": "aom_darkalley",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_alleys",
+    "map": "aom_darkalley"
+   }
+  },
+  {
+   "id": 7720950,
+   "name": "AoM: City: Complete",
+   "chapter": "aomc_city",
+   "map": "aom_city3",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_city",
+    "map": "aom_city3"
+   }
+  },
+  {
+   "id": 7720951,
+   "name": "AoM: Sick: Complete",
+   "chapter": "aomc_sick",
+   "map": "aom_sick3",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_sick",
+    "map": "aom_sick3"
+   }
+  },
+  {
+   "id": 7720952,
+   "name": "AoM: Forest: Complete",
+   "chapter": "aomc_forest",
+   "map": "aom_forest3",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_forest",
+    "map": "aom_forest3"
+   }
+  },
+  {
+   "id": 7720953,
+   "name": "AoM: Heaven: Complete",
+   "chapter": "aomc_heaven",
+   "map": "aom_end",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomc_heaven",
+    "map": "aom_end"
+   }
+  }
+ ],
+ "restricted_classnames": {
+  "weapon_clknife": [
+   "aom_classic"
+  ],
+  "weapon_clberetta": [
+   "aom_classic"
+  ],
+  "weapon_clshotgun": [
+   "aom_classic"
+  ],
+  "weapon_cldeagle": [
+   "aom_classic"
+  ],
+  "weapon_clak47": [
+   "aom_classic"
+  ]
+ }
+}

@@ -1,0 +1,1209 @@
+{
+ "kind": "campaign",
+ "campaign": {
+  "key": "aom_dc3",
+  "name": "AoM Director's Cut (Ending 3)",
+  "option": "include_aom_directors_cut",
+  "missions_option": "aom_directors_cut_missions_required",
+  "goal_chapter": "aomdc3_heaven",
+  "goal_requires": "",
+  "intro_chapter": "aomdc3_prologue",
+  "chapters": [
+   "aomdc3_prologue",
+   "aomdc3_hospital",
+   "aomdc3_alleys",
+   "aomdc3_city",
+   "aomdc3_sick",
+   "aomdc3_garden",
+   "aomdc3_forest",
+   "aomdc3_heaven"
+  ],
+  "melee": {
+   "Crowbar": [
+    "weapon_crowbar"
+   ],
+   "AoM DC Knife": [
+    "weapon_dcknife"
+   ],
+   "AoM DC Hammer": [
+    "weapon_dchammer"
+   ],
+   "AoM DC Axe": [
+    "weapon_dcaxe"
+   ]
+  },
+  "short": "dc3",
+  "armour_item": "HEV Suit",
+  "variant": {
+   "option": "aom_directors_cut_ending",
+   "value": 3
+  },
+  "consoles": {}
+ },
+ "chapters": [
+  {
+   "key": "aomdc3_prologue",
+   "name": "AoM DC3: Prologue",
+   "maps": [
+    "aomdc_3training",
+    "aomdc_3intro",
+    "aomdc_3nightmare"
+   ],
+   "index": 62,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {},
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3training": [
+     [
+      "aomdc_3intro",
+      956,
+      -68,
+      -1344
+     ]
+    ],
+    "aomdc_3intro": [
+     [
+      "aomdc_3nightmare",
+      -2416,
+      -128,
+      221
+     ]
+    ],
+    "aomdc_3nightmare": [
+     [
+      "aomdc_3hospital",
+      -948,
+      2304,
+      -514
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_hospital",
+   "name": "AoM DC3: Hospital",
+   "maps": [
+    "aomdc_3hospital",
+    "aomdc_3hospital2",
+    "aomdc_3garage"
+   ],
+   "index": 63,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {},
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3hospital": [
+     [
+      "aomdc_3hospital2",
+      1182,
+      712,
+      -656
+     ]
+    ],
+    "aomdc_3hospital2": [
+     [
+      "aomdc_3garage",
+      1413,
+      1130,
+      -2468
+     ]
+    ],
+    "aomdc_3garage": [
+     [
+      "aomdc_3backalley",
+      2312,
+      1378,
+      -2728
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_alleys",
+   "name": "AoM DC3: Alleys",
+   "maps": [
+    "aomdc_3backalley",
+    "aomdc_3darkalley",
+    "aomdc_3sewer"
+   ],
+   "index": 64,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_dc"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3backalley": [
+     [
+      "aomdc_3darkalley",
+      2852,
+      3900,
+      -2618
+     ]
+    ],
+    "aomdc_3darkalley": [
+     [
+      "aomdc_3sewer",
+      700,
+      3484,
+      -2868
+     ]
+    ],
+    "aomdc_3sewer": [
+     [
+      "aomdc_3city",
+      -1150,
+      -589,
+      -3102
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_city",
+   "name": "AoM DC3: City",
+   "maps": [
+    "aomdc_3city",
+    "aomdc_3city2",
+    "aomdc_3city3",
+    "aomdc_3city4",
+    "aomdc_3cityz"
+   ],
+   "index": 65,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_dc"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3city": [
+     [
+      "aomdc_3city2",
+      3832,
+      -1368,
+      -200
+     ]
+    ],
+    "aomdc_3city2": [
+     [
+      "aomdc_3city3",
+      2176,
+      848,
+      -3056
+     ]
+    ],
+    "aomdc_3city3": [
+     [
+      "aomdc_3city4",
+      2181,
+      805,
+      -3032
+     ]
+    ],
+    "aomdc_3city4": [
+     [
+      "aomdc_3cityz",
+      1364,
+      -1122,
+      -2798
+     ]
+    ],
+    "aomdc_3cityz": [
+     [
+      "aomdc_3sick",
+      -138,
+      2369,
+      -2886
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_sick",
+   "name": "AoM DC3: Sick",
+   "maps": [
+    "aomdc_3sick",
+    "aomdc_3sick2"
+   ],
+   "index": 66,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_dc"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3sick": [
+     [
+      "aomdc_3sick2",
+      364,
+      410,
+      -2778
+     ]
+    ],
+    "aomdc_3sick2": [
+     [
+      "aomdc_3sorgarden",
+      68,
+      -193,
+      -1782
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_garden",
+   "name": "AoM DC3: Garden",
+   "maps": [
+    "aomdc_3sorgarden",
+    "aomdc_3sorgarden2"
+   ],
+   "index": 67,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_dc"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3sorgarden": [
+     [
+      "aomdc_3sorgarden2",
+      -348,
+      -818,
+      -2
+     ]
+    ],
+    "aomdc_3sorgarden2": [
+     [
+      "aomdc_3arforest",
+      1398,
+      1772,
+      -1634
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_forest",
+   "name": "AoM DC3: Forest",
+   "maps": [
+    "aomdc_3arforest",
+    "aomdc_3afterforest",
+    "aomdc_3angforest",
+    "aomdc_3forhouse",
+    "aomdc_3forest2",
+    "aomdc_3forest3"
+   ],
+   "index": 68,
+   "campaign": "aom_dc3",
+   "is_goal": false,
+   "gates": {
+    "strict": [
+     "ranged_aom_dc"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": false,
+   "exits": {
+    "aomdc_3arforest": [
+     [
+      "aomdc_3afterforest",
+      -1394,
+      -484,
+      -2117
+     ]
+    ],
+    "aomdc_3afterforest": [
+     [
+      "aomdc_3angforest",
+      -3174,
+      -2004,
+      -1642
+     ]
+    ],
+    "aomdc_3angforest": [
+     [
+      "aomdc_3forhouse",
+      3591,
+      54,
+      -1832
+     ]
+    ],
+    "aomdc_3forhouse": [
+     [
+      "aomdc_3forest2",
+      3479,
+      -668,
+      -1659
+     ]
+    ],
+    "aomdc_3forest2": [
+     [
+      "aomdc_3forest3",
+      1769,
+      -2556,
+      -1946
+     ]
+    ],
+    "aomdc_3forest3": [
+     [
+      "aomdc_3heaven1",
+      3120,
+      -1160,
+      -1604
+     ]
+    ]
+   }
+  },
+  {
+   "key": "aomdc3_heaven",
+   "name": "AoM DC3: Heaven",
+   "maps": [
+    "aomdc_3heaven1",
+    "aomdc_3heaven2",
+    "aomdc_3end"
+   ],
+   "index": 69,
+   "campaign": "aom_dc3",
+   "is_goal": true,
+   "gates": {
+    "strict": [
+     "ranged_aom_dc"
+    ]
+   },
+   "map_gates": {},
+   "requires_chapter": "",
+   "complete_on_endgame": true,
+   "exits": {
+    "aomdc_3heaven1": [
+     [
+      "aomdc_3heaven2",
+      -756,
+      -276,
+      -1396
+     ],
+     [
+      "aomdc_4mother",
+      504,
+      -1466,
+      -1844
+     ]
+    ],
+    "aomdc_3heaven2": [
+     [
+      "aomdc_3end",
+      2957,
+      -3704,
+      12
+     ]
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": 7710122,
+   "name": "AoM DC3: Prologue Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_prologue",
+   "campaign": "aom_dc3"
+  },
+  {
+   "id": 7710123,
+   "name": "AoM DC3: Hospital Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_hospital",
+   "campaign": "aom_dc3"
+  },
+  {
+   "id": 7710124,
+   "name": "AoM DC3: Alleys Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_alleys",
+   "campaign": "aom_dc3"
+  },
+  {
+   "id": 7710125,
+   "name": "AoM DC3: City Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_city",
+   "campaign": "aom_dc3"
+  },
+  {
+   "id": 7710126,
+   "name": "AoM DC3: Sick Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_sick",
+   "campaign": "aom_dc3"
+  },
+  {
+   "id": 7710127,
+   "name": "AoM DC3: Garden Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_garden",
+   "campaign": "aom_dc3"
+  },
+  {
+   "id": 7710128,
+   "name": "AoM DC3: Forest Unlock",
+   "classification": "progression",
+   "group": "chapter",
+   "chapter": "aomdc3_forest",
+   "campaign": "aom_dc3"
+  }
+ ],
+ "locations": [
+  {
+   "id": 7720884,
+   "name": "AoM DC3: Prologue: Part 1 Reached",
+   "chapter": "aomdc3_prologue",
+   "map": "aomdc_3training",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3training"
+   }
+  },
+  {
+   "id": 7720885,
+   "name": "AoM DC3: Prologue: Part 2 Reached",
+   "chapter": "aomdc3_prologue",
+   "map": "aomdc_3intro",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3intro"
+   }
+  },
+  {
+   "id": 7720886,
+   "name": "AoM DC3: Prologue: Part 3 Reached",
+   "chapter": "aomdc3_prologue",
+   "map": "aomdc_3nightmare",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3nightmare"
+   }
+  },
+  {
+   "id": 7720887,
+   "name": "AoM DC3: Hospital: Part 1 Reached",
+   "chapter": "aomdc3_hospital",
+   "map": "aomdc_3hospital",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3hospital"
+   }
+  },
+  {
+   "id": 7720888,
+   "name": "AoM DC3: Hospital: Part 2 Reached",
+   "chapter": "aomdc3_hospital",
+   "map": "aomdc_3hospital2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3hospital2"
+   }
+  },
+  {
+   "id": 7720889,
+   "name": "AoM DC3: Hospital: Part 3 Reached",
+   "chapter": "aomdc3_hospital",
+   "map": "aomdc_3garage",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3garage"
+   }
+  },
+  {
+   "id": 7720890,
+   "name": "AoM DC3: Alleys: Part 1 Reached",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3backalley",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3backalley"
+   }
+  },
+  {
+   "id": 7720891,
+   "name": "AoM DC3: Alleys: Part 2 Reached",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3darkalley",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3darkalley"
+   }
+  },
+  {
+   "id": 7720892,
+   "name": "AoM DC3: Alleys: Part 3 Reached",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3sewer",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3sewer"
+   }
+  },
+  {
+   "id": 7720893,
+   "name": "AoM DC3: City: Part 1 Reached",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3city",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3city"
+   }
+  },
+  {
+   "id": 7720894,
+   "name": "AoM DC3: City: Part 2 Reached",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3city2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3city2"
+   }
+  },
+  {
+   "id": 7720895,
+   "name": "AoM DC3: City: Part 3 Reached",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3city3",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3city3"
+   }
+  },
+  {
+   "id": 7720896,
+   "name": "AoM DC3: City: Part 4 Reached",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3city4",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3city4"
+   }
+  },
+  {
+   "id": 7720897,
+   "name": "AoM DC3: City: Part 5 Reached",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3cityz",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3cityz"
+   }
+  },
+  {
+   "id": 7720898,
+   "name": "AoM DC3: Sick: Part 1 Reached",
+   "chapter": "aomdc3_sick",
+   "map": "aomdc_3sick",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3sick"
+   }
+  },
+  {
+   "id": 7720899,
+   "name": "AoM DC3: Sick: Part 2 Reached",
+   "chapter": "aomdc3_sick",
+   "map": "aomdc_3sick2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3sick2"
+   }
+  },
+  {
+   "id": 7720900,
+   "name": "AoM DC3: Garden: Part 1 Reached",
+   "chapter": "aomdc3_garden",
+   "map": "aomdc_3sorgarden",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3sorgarden"
+   }
+  },
+  {
+   "id": 7720901,
+   "name": "AoM DC3: Garden: Part 2 Reached",
+   "chapter": "aomdc3_garden",
+   "map": "aomdc_3sorgarden2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3sorgarden2"
+   }
+  },
+  {
+   "id": 7720902,
+   "name": "AoM DC3: Forest: Part 1 Reached",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3arforest",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3arforest"
+   }
+  },
+  {
+   "id": 7720903,
+   "name": "AoM DC3: Forest: Part 2 Reached",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3afterforest",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3afterforest"
+   }
+  },
+  {
+   "id": 7720904,
+   "name": "AoM DC3: Forest: Part 3 Reached",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3angforest",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3angforest"
+   }
+  },
+  {
+   "id": 7720905,
+   "name": "AoM DC3: Forest: Part 4 Reached",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3forhouse",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3forhouse"
+   }
+  },
+  {
+   "id": 7720906,
+   "name": "AoM DC3: Forest: Part 5 Reached",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3forest2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3forest2"
+   }
+  },
+  {
+   "id": 7720907,
+   "name": "AoM DC3: Forest: Part 6 Reached",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3forest3",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3forest3"
+   }
+  },
+  {
+   "id": 7720908,
+   "name": "AoM DC3: Heaven: Part 1 Reached",
+   "chapter": "aomdc3_heaven",
+   "map": "aomdc_3heaven1",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3heaven1"
+   }
+  },
+  {
+   "id": 7720909,
+   "name": "AoM DC3: Heaven: Part 2 Reached",
+   "chapter": "aomdc3_heaven",
+   "map": "aomdc_3heaven2",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3heaven2"
+   }
+  },
+  {
+   "id": 7720910,
+   "name": "AoM DC3: Heaven: Part 3 Reached",
+   "chapter": "aomdc3_heaven",
+   "map": "aomdc_3end",
+   "trigger": {
+    "type": "map_reached",
+    "map": "aomdc_3end"
+   }
+  },
+  {
+   "id": 7720937,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Knife",
+   "chapter": "aomdc3_prologue",
+   "map": "aomdc_3training",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3training",
+    "classnames": [
+     "weapon_dcknife"
+    ]
+   },
+   "position": [
+    64,
+    240,
+    -112
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_prologue",
+     "map": "aomdc_3training",
+     "position": [
+      64,
+      240,
+      -112
+     ]
+    },
+    {
+     "chapter": "aomdc3_hospital",
+     "map": "aomdc_3hospital",
+     "position": [
+      1207,
+      124,
+      -576
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720938,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Hammer",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3sewer",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3sewer",
+    "classnames": [
+     "weapon_dchammer"
+    ]
+   },
+   "position": [
+    1377,
+    2075,
+    -3339
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_alleys",
+     "map": "aomdc_3sewer",
+     "position": [
+      1377,
+      2075,
+      -3339
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720939,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Axe",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3afterforest",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3afterforest",
+    "classnames": [
+     "weapon_dcaxe"
+    ]
+   },
+   "position": [
+    -2125,
+    -2039,
+    -1253
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_forest",
+     "map": "aomdc_3afterforest",
+     "position": [
+      -2125,
+      -2039,
+      -1253
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720940,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC P228",
+   "chapter": "aomdc3_hospital",
+   "map": "aomdc_3hospital",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3hospital",
+    "classnames": [
+     "weapon_dcp228"
+    ]
+   },
+   "position": [
+    967,
+    600,
+    -393
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_hospital",
+     "map": "aomdc_3hospital",
+     "position": [
+      967,
+      600,
+      -393
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720941,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Beretta",
+   "chapter": "aomdc3_prologue",
+   "map": "aomdc_3training",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3training",
+    "classnames": [
+     "weapon_dcberetta"
+    ]
+   },
+   "position": [
+    1712,
+    -48,
+    -1156
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_prologue",
+     "map": "aomdc_3training",
+     "position": [
+      1712,
+      -48,
+      -1156
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720942,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Shotgun",
+   "chapter": "aomdc3_hospital",
+   "map": "aomdc_3hospital2",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3hospital2",
+    "classnames": [
+     "weapon_dcshotgun"
+    ]
+   },
+   "position": [
+    1508,
+    869,
+    -1192
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_hospital",
+     "map": "aomdc_3hospital2",
+     "position": [
+      1508,
+      869,
+      -1192
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720943,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Desert Eagle",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3backalley",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3backalley",
+    "classnames": [
+     "weapon_dcdeagle"
+    ]
+   },
+   "position": [
+    2993,
+    1975,
+    -3064
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_alleys",
+     "map": "aomdc_3backalley",
+     "position": [
+      2993,
+      1975,
+      -3064
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720944,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Revolver",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3forhouse",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3forhouse",
+    "classnames": [
+     "weapon_dcrevolver"
+    ]
+   },
+   "position": [
+    2385,
+    -1537,
+    -1556
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_forest",
+     "map": "aomdc_3forhouse",
+     "position": [
+      2385,
+      -1537,
+      -1556
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720945,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC MP5K",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3city3",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3city3",
+    "classnames": [
+     "weapon_dcmp5k"
+    ]
+   },
+   "position": [
+    2567,
+    1260,
+    -2625
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_city",
+     "map": "aomdc_3city3",
+     "position": [
+      2567,
+      1260,
+      -2625
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720946,
+   "name": "AoM Director's Cut (Ending 3): First AoM DC Uzi",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3sewer",
+   "trigger": {
+    "type": "weapon_pickup",
+    "map": "aomdc_3sewer",
+    "classnames": [
+     "weapon_dcuzi"
+    ]
+   },
+   "position": [
+    771,
+    2973,
+    -2601
+   ],
+   "sources": [
+    {
+     "chapter": "aomdc3_alleys",
+     "map": "aomdc_3sewer",
+     "position": [
+      771,
+      2973,
+      -2601
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7720969,
+   "name": "AoM DC3: Prologue: Complete",
+   "chapter": "aomdc3_prologue",
+   "map": "aomdc_3nightmare",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_prologue",
+    "map": "aomdc_3nightmare"
+   }
+  },
+  {
+   "id": 7720970,
+   "name": "AoM DC3: Hospital: Complete",
+   "chapter": "aomdc3_hospital",
+   "map": "aomdc_3garage",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_hospital",
+    "map": "aomdc_3garage"
+   }
+  },
+  {
+   "id": 7720971,
+   "name": "AoM DC3: Alleys: Complete",
+   "chapter": "aomdc3_alleys",
+   "map": "aomdc_3sewer",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_alleys",
+    "map": "aomdc_3sewer"
+   }
+  },
+  {
+   "id": 7720972,
+   "name": "AoM DC3: City: Complete",
+   "chapter": "aomdc3_city",
+   "map": "aomdc_3cityz",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_city",
+    "map": "aomdc_3cityz"
+   }
+  },
+  {
+   "id": 7720973,
+   "name": "AoM DC3: Sick: Complete",
+   "chapter": "aomdc3_sick",
+   "map": "aomdc_3sick2",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_sick",
+    "map": "aomdc_3sick2"
+   }
+  },
+  {
+   "id": 7720974,
+   "name": "AoM DC3: Garden: Complete",
+   "chapter": "aomdc3_garden",
+   "map": "aomdc_3sorgarden2",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_garden",
+    "map": "aomdc_3sorgarden2"
+   }
+  },
+  {
+   "id": 7720975,
+   "name": "AoM DC3: Forest: Complete",
+   "chapter": "aomdc3_forest",
+   "map": "aomdc_3forest3",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_forest",
+    "map": "aomdc_3forest3"
+   }
+  },
+  {
+   "id": 7720976,
+   "name": "AoM DC3: Heaven: Complete",
+   "chapter": "aomdc3_heaven",
+   "map": "aomdc_3end",
+   "trigger": {
+    "type": "chapter_complete",
+    "chapter": "aomdc3_heaven",
+    "map": "aomdc_3end"
+   }
+  }
+ ],
+ "restricted_classnames": {
+  "weapon_dcknife": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dchammer": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcaxe": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcp228": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcberetta": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcglock": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcshotgun": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcdeagle": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcrevolver": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcmp5k": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcuzi": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ],
+  "weapon_dcl85a1": [
+   "aom_dc1",
+   "aom_dc2",
+   "aom_dc3"
+  ]
+ }
+}

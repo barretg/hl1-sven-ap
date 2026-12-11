@@ -374,7 +374,8 @@ spanner, tommy gun, tesla gun and the rest are custom entities registered by
 maps is running and `GiveNamedItem` anywhere else has nothing to build. The
 plugin holds such an item back rather than dropping it: the loadout is reapplied
 on every spawn and map change, so it lands the moment the player is somewhere the
-weapon is real. Half-Life's and Opposing Force's weapons are all in `server.dll`
+weapon is real. Afraid of Monsters' weapons are the same, and the Director's Cut's
+list all three of its endings. Half-Life's and Opposing Force's are all in `server.dll`
 and carry no `R` record.
 
 Every `L` record carries a map, but `weapon_pickup` is the one type the plugin
@@ -395,7 +396,7 @@ Half-Life is first, so its numbering is unchanged.
 
 A seed does not necessarily contain every location in this file: `chargesanity`,
 `include_black_mesa_inbound` and the campaign toggles can drop whole groups, and
-the file always describes all four campaigns whether or not a seed uses them. The
+the file always describes every campaign whether or not a seed uses it. The
 plugin still fires them; the client drops any check that is not in its slot's
 location list rather than reporting a location the seed has never heard of.
 

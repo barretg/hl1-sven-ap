@@ -884,10 +884,79 @@ class TestSlotDataNames(HalfLifeSvenTestBase):
         )
 
 
+class TestAomClassic(StartingMissionMixin, HalfLifeSvenTestBase):
+    options = {"include_half_life": False, "include_aom_classic": True}
+
+    def test_it_is_the_only_campaign(self) -> None:
+        world = self.multiworld.worlds[self.player]
+        self.assertEqual(world.included_campaigns, ["aom_classic"])
+
+    def test_it_has_its_own_weapons_and_not_the_directors_cuts(self) -> None:
+        names = self.multiworld.worlds[self.player].available_item_names
+        self.assertIn("AoM AK-47", names)
+        self.assertNotIn("AoM DC P228", names)
+
+    def test_the_alleys_want_a_gun(self) -> None:
+        world = self.multiworld.worlds[self.player]
+        state = CollectionState(self.multiworld)
+        state.collect(world.create_item("AoM: Alleys Unlock"), prevent_sweep=True)
+        self.assertFalse(self.can_reach_entrance("Enter AoM: Alleys", state))
+        state.collect(world.create_item("AoM Beretta"), prevent_sweep=True)
+        self.assertTrue(self.can_reach_entrance("Enter AoM: Alleys", state))
+
+
+class TestAomDirectorsCut(StartingMissionMixin, HalfLifeSvenTestBase):
+    """One toggle, and the ending option picks which of the three it means."""
+
+    options = {
+        "include_half_life": False,
+        "include_aom_directors_cut": True,
+        "aom_directors_cut_ending": "ending_2",
+    }
+
+    def test_only_the_chosen_ending_is_in_the_seed(self) -> None:
+        world = self.multiworld.worlds[self.player]
+        self.assertEqual(world.included_campaigns, ["aom_dc2"])
+
+    def test_every_weapon_is_in_the_seed(self) -> None:
+        names = self.multiworld.worlds[self.player].available_item_names
+        for name in ("AoM DC Knife", "AoM DC Glock", "AoM DC L85A1", "AoM DC Uzi"):
+            self.assertIn(name, names)
+
+
+class TestAomDirectorsCutEndingAlone(HalfLifeSvenTestBase):
+    """Picking an ending does not by itself add the campaign."""
+
+    options = {"aom_directors_cut_ending": "ending_1"}
+
+    def test_it_is_still_a_half_life_seed(self) -> None:
+        world = self.multiworld.worlds[self.player]
+        self.assertEqual(world.included_campaigns, ["half_life"])
+
+
+class TestAomEndingOneMissionCount(HalfLifeSvenTestBase):
+    """Ending 1 is a mission shorter, and the count is lowered to fit."""
+
+    options = {
+        "include_half_life": False,
+        "include_aom_directors_cut": True,
+        "aom_directors_cut_ending": "ending_1",
+        "aom_directors_cut_missions_required": 7,
+    }
+
+    def test_the_seed_can_still_be_won(self) -> None:
+        state = self.multiworld.get_all_state(False)
+        self.assertTrue(self.multiworld.completion_condition[self.player](state))
+
+
 class TestMeleeWeaponsGroup(HalfLifeSvenTestBase):
-    def test_it_holds_the_three_melee_weapons(self) -> None:
+    def test_it_holds_every_campaigns_melee_weapons(self) -> None:
         groups = self.multiworld.worlds[self.player].item_name_groups
-        self.assertEqual(groups["Melee Weapons"], {"Crowbar", "Pipe Wrench", "Spanner"})
+        self.assertEqual(
+            groups["Melee Weapons"],
+            {"Crowbar", "Pipe Wrench", "Spanner",
+             "AoM Knife", "AoM DC Knife", "AoM DC Hammer", "AoM DC Axe"},
+        )
         self.assertLessEqual(groups["Melee Weapons"], groups["Weapons"])
 
 
